@@ -1,0 +1,224 @@
+{
+  "id": "3X-C1",
+  "title": "AI 大挑战",
+  "pages": [
+    {
+      "id": "C1-P01",
+      "title": "AI 能做什么，不能做什么",
+      "kind": "cover",
+      "kicker": "",
+      "activities": [],
+      "subtitle": "第 1 课时 · AI 大挑战",
+      "question": "AI 什么都会吗？",
+      "agenda": "学“先猜再看” · 六道大挑战 · 归一归两栏清单"
+    },
+    {
+      "id": "C1-P02",
+      "title": "AI 来挑战",
+      "kind": "opening",
+      "kicker": "环节 1-1 · 3 分钟",
+      "activities": [
+        {
+          "id": "3X-C1-A1",
+          "title": "点亮问题贴",
+          "type": "B",
+          "kind": "light",
+          "options": [
+            "我来试一试"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1-P03",
+      "title": "学一学：先猜再看的检验法",
+      "kind": "method",
+      "kicker": "环节 1-2 · 5 分钟",
+      "activities": []
+    },
+    {
+      "id": "C1-P04a",
+      "title": "认出照片里的猫",
+      "kind": "challenge",
+      "kicker": "环节 1-3 · 六道挑战 1/6 · 共14分钟",
+      "activities": [
+        {
+          "id": "3X-C1-A3-Q1",
+          "title": "先猜：认出照片里的猫",
+          "type": "A",
+          "kind": "poll"
+        }
+      ],
+      "challenge": 0
+    },
+    {
+      "id": "C1-P04b",
+      "title": "听懂“播放一首歌”",
+      "kind": "challenge",
+      "kicker": "环节 1-3 · 六道挑战 2/6 · 共14分钟",
+      "activities": [
+        {
+          "id": "3X-C1-A3-Q2",
+          "title": "先猜：听懂“播放一首歌”",
+          "type": "A",
+          "kind": "poll"
+        }
+      ],
+      "challenge": 1
+    },
+    {
+      "id": "C1-P04c",
+      "title": "数准一大把豆子",
+      "kind": "challenge",
+      "kicker": "环节 1-3 · 六道挑战 3/6 · 共14分钟",
+      "activities": [
+        {
+          "id": "3X-C1-A3-Q3",
+          "title": "先猜：数准一大把豆子",
+          "type": "A",
+          "kind": "poll"
+        }
+      ],
+      "challenge": 2
+    },
+    {
+      "id": "C1-P04d",
+      "title": "它说的话永远都对吗",
+      "kind": "challenge",
+      "kicker": "环节 1-3 · 六道挑战 4/6 · 共14分钟",
+      "activities": [
+        {
+          "id": "3X-C1-A3-Q4",
+          "title": "先猜：它说的话永远都对吗",
+          "type": "A",
+          "kind": "poll"
+        }
+      ],
+      "challenge": 3
+    },
+    {
+      "id": "C1-P04e",
+      "title": "替你决定举不举手",
+      "kind": "challenge",
+      "kicker": "环节 1-3 · 六道挑战 5/6 · 共14分钟",
+      "activities": [
+        {
+          "id": "3X-C1-A3-Q5",
+          "title": "先猜：替你决定举不举手",
+          "type": "A",
+          "kind": "poll"
+        }
+      ],
+      "challenge": 4
+    },
+    {
+      "id": "C1-P04f",
+      "title": "猜出你没告诉它的事",
+      "kind": "challenge",
+      "kicker": "环节 1-3 · 六道挑战 6/6 · 共14分钟",
+      "activities": [
+        {
+          "id": "3X-C1-A3-Q6",
+          "title": "先猜：猜出你没告诉它的事",
+          "type": "A",
+          "kind": "poll"
+        }
+      ],
+      "challenge": 5
+    },
+    {
+      "id": "C1-P05",
+      "title": "比一比：我猜对了几件",
+      "kind": "recap",
+      "kicker": "环节 1-4 · 5 分钟",
+      "activities": [
+        {
+          "id": "3X-C1-A4-VOICE",
+          "title": "代表复盘语音",
+          "type": "C",
+          "kind": "voice",
+          "roles": [
+            "teacher"
+          ],
+          "requiredFiles": [
+            "voice"
+          ],
+          "optionalFiles": []
+        }
+      ]
+    },
+    {
+      "id": "C1-P06",
+      "title": "归一归：AI 能做 / 不能做两栏清单",
+      "kind": "classify",
+      "kicker": "环节 1-5 · 10 分钟",
+      "activities": [
+        {
+          "id": "3X-C1-A5",
+          "title": "两栏清单",
+          "type": "B",
+          "kind": "classify",
+          "cards": [
+            "认出照片里的猫",
+            "听懂“播放一首歌”",
+            "数准一大把豆子",
+            "它说的话永远都对吗",
+            "替你决定举不举手",
+            "猜出你没告诉它的事"
+          ],
+          "options": [
+            "AI 擅长的",
+            "AI 做不好的"
+          ]
+        },
+        {
+          "id": "3X-C1-A5-VOICE",
+          "title": "补一个可核对的例子",
+          "type": "C",
+          "kind": "voice",
+          "roles": [
+            "teacher",
+            "follow",
+            "group"
+          ],
+          "requiredFiles": [
+            "voice"
+          ],
+          "optionalFiles": []
+        }
+      ]
+    },
+    {
+      "id": "C1-P07",
+      "title": "回家小任务：找一找“不对劲”",
+      "kind": "home-a",
+      "kicker": "环节 1-6 · 3 分钟",
+      "activities": [
+        {
+          "id": "3X-TASK-A",
+          "title": "亲子找一找：AI 说错啦",
+          "type": "C",
+          "kind": "home-a",
+          "roles": [
+            "parent"
+          ],
+          "requiredFiles": [
+            "voice"
+          ],
+          "optionalFiles": [
+            "photo"
+          ],
+          "once": true,
+          "reviewRequired": true,
+          "taskCardVersion": "3X-A-1.0.0",
+          "fields": {
+            "source_channel": [
+              "平台示例",
+              "自己遇到"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

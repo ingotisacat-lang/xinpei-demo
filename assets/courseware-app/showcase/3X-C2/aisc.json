@@ -1,0 +1,93 @@
+{
+  "aiscVersion": 2,
+  "courseId": "3X",
+  "cardId": "3X-C2",
+  "title": "AI 说的都对吗",
+  "entry": "index.html",
+  "steps": 9,
+  "contentVersion": "1.0.1",
+  "interactions": [
+    {
+      "id": "3X-C2-A4-1",
+      "kind": "judgment",
+      "via": "courseware",
+      "step": 4,
+      "title": "真假判断＋理由"
+    },
+    {
+      "id": "3X-C2-A4-2",
+      "kind": "judgment",
+      "via": "courseware",
+      "step": 5,
+      "title": "真假判断＋理由"
+    },
+    {
+      "id": "3X-C2-A4-3",
+      "kind": "judgment",
+      "via": "courseware",
+      "step": 6,
+      "title": "真假判断＋理由"
+    },
+    {
+      "id": "3X-C2-A5",
+      "kind": "pledge",
+      "via": "courseware",
+      "step": 7,
+      "title": "四条约定选三条"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "3X-C2-A2",
+      "title": "课堂展示观察单",
+      "type": "C",
+      "kind": "observation",
+      "roles": [
+        "teacher"
+      ],
+      "requiredFiles": [],
+      "optionalFiles": [],
+      "fields": {
+        "level": [
+          "需提示完成",
+          "能独立完成"
+        ]
+      },
+      "step": 2
+    },
+    {
+      "id": "3X-C2-A4-VOICE",
+      "title": "给自己的发现配一招",
+      "type": "C",
+      "kind": "voice",
+      "roles": [
+        "teacher"
+      ],
+      "requiredFiles": [
+        "voice"
+      ],
+      "optionalFiles": [],
+      "step": 6
+    },
+    {
+      "id": "3X-TASK-B",
+      "title": "火眼金睛小测：5题真假判断",
+      "type": "C",
+      "kind": "home-b",
+      "roles": [
+        "parent"
+      ],
+      "requiredFiles": [],
+      "optionalFiles": [],
+      "once": true,
+      "startOffsetDays": 1,
+      "taskCardVersion": "3X-B-1.0.0",
+      "step": 8
+    }
+  ],
+  "exercisesFile": "exercises.json",
+  "teacherOnly": [
+    "teach-data.json",
+    "exercises.json"
+  ]
+}

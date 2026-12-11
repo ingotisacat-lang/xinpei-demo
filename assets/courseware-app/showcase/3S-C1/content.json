@@ -1,0 +1,169 @@
+{
+  "id": "3S-C1",
+  "title": "找“聪明机器”",
+  "pages": [
+    {
+      "id": "C1-P01",
+      "kind": "cover",
+      "title": "身边的“聪明机器”",
+      "kicker": "3S / 新兴产业 · 三年级上 · 启蒙第一轮",
+      "activities": []
+    },
+    {
+      "id": "C1-P02",
+      "kind": "opening",
+      "title": "机器大会，开会啦",
+      "kicker": "01 / 找“聪明机器” · 环节 1-1 · 5 分钟",
+      "activities": [
+        {
+          "id": "3S-C1-A1",
+          "title": "点亮问题贴",
+          "type": "B",
+          "kind": "light",
+          "options": [
+            "我来试一试"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1-P03",
+      "kind": "recognize",
+      "title": "认一认：两类机器不一样",
+      "kicker": "01 / 找“聪明机器” · 环节 1-2 · 8 分钟",
+      "activities": [
+        {
+          "id": "3S-C1-A2",
+          "title": "图卡分类",
+          "type": "B",
+          "kind": "classify",
+          "cards": [
+            "语音音箱",
+            "警备机器人",
+            "配送机器人"
+          ],
+          "options": [
+            "听指令的",
+            "自己会判断的"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1-P04",
+      "kind": "sort",
+      "title": "分一分：把机器放进两个筐",
+      "kicker": "01 / 找“聪明机器” · 环节 1-3 · 10 分钟",
+      "activities": [
+        {
+          "id": "3S-C1-A3",
+          "title": "两筐分类",
+          "type": "B",
+          "kind": "classify",
+          "cards": [
+            "遥控车",
+            "台灯",
+            "电风扇",
+            "扫地机器人",
+            "语音音箱",
+            "配送机器人"
+          ],
+          "options": [
+            "听指令的",
+            "自己会判断的"
+          ]
+        },
+        {
+          "id": "3S-C1-A3-REASON",
+          "title": "说一句分类理由",
+          "type": "C",
+          "kind": "voice",
+          "roles": [
+            "teacher",
+            "group",
+            "follow"
+          ],
+          "requiredFiles": [
+            "voice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1-P05",
+      "kind": "connect",
+      "title": "学一学：聪明机器干活的三步",
+      "kicker": "01 / 找“聪明机器” · 环节 1-4 · 9 分钟",
+      "activities": [
+        {
+          "id": "3S-C1-A4",
+          "title": "三步连线",
+          "type": "B",
+          "kind": "connect",
+          "cards": [
+            "摄像头看到桌腿",
+            "记下的规则说“要躲开”",
+            "转弯，绕过去"
+          ],
+          "options": [
+            "感知",
+            "判断",
+            "动作"
+          ]
+        },
+        {
+          "id": "3S-C1-A4-VOICE",
+          "title": "口头对应语音（教师选留）",
+          "type": "C",
+          "kind": "voice",
+          "roles": [
+            "teacher"
+          ],
+          "requiredFiles": [
+            "voice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1-P06",
+      "kind": "compare",
+      "title": "比一比：人认东西，机器认东西",
+      "kicker": "01 / 找“聪明机器” · 环节 1-5 · 5 分钟",
+      "activities": []
+    },
+    {
+      "id": "C1-P07",
+      "kind": "home-a",
+      "title": "回家小任务：亲子找一找",
+      "kicker": "01 / 找“聪明机器” · 环节 1-6 · 3 分钟",
+      "activities": [
+        {
+          "id": "3S-TASK-A",
+          "title": "亲子找一找：我家的聪明机器",
+          "type": "C",
+          "kind": "home-a",
+          "roles": [
+            "parent"
+          ],
+          "requiredFiles": [
+            "media",
+            "voice"
+          ],
+          "fields": {
+            "device_type": [
+              "扫地机器人",
+              "音箱",
+              "电视",
+              "其他"
+            ]
+          },
+          "taskCardVersion": "3S-A-1.0.0",
+          "reviewRequired": true,
+          "once": true,
+          "startOffsetDays": 0
+        }
+      ]
+    }
+  ]
+}

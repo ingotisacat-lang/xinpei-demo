@@ -1,0 +1,98 @@
+{
+  "aiscVersion": 2,
+  "courseId": "3S",
+  "cardId": "3S-C1",
+  "title": "找“聪明机器”",
+  "entry": "index.html",
+  "steps": 7,
+  "contentVersion": "1.0.1",
+  "interactions": [
+    {
+      "id": "3S-C1-A1",
+      "kind": "light",
+      "via": "courseware",
+      "step": 1,
+      "title": "点亮问题贴"
+    },
+    {
+      "id": "3S-C1-A2",
+      "kind": "classify",
+      "via": "courseware",
+      "step": 2,
+      "title": "图卡分类"
+    },
+    {
+      "id": "3S-C1-A3",
+      "kind": "classify",
+      "via": "courseware",
+      "step": 3,
+      "title": "两筐分类"
+    },
+    {
+      "id": "3S-C1-A4",
+      "kind": "connect",
+      "via": "courseware",
+      "step": 4,
+      "title": "三步连线"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "3S-C1-A3-REASON",
+      "title": "说一句分类理由",
+      "type": "C",
+      "kind": "voice",
+      "roles": [
+        "teacher",
+        "group",
+        "follow"
+      ],
+      "requiredFiles": [
+        "voice"
+      ],
+      "step": 3
+    },
+    {
+      "id": "3S-C1-A4-VOICE",
+      "title": "口头对应语音（教师选留）",
+      "type": "C",
+      "kind": "voice",
+      "roles": [
+        "teacher"
+      ],
+      "requiredFiles": [
+        "voice"
+      ],
+      "step": 4
+    },
+    {
+      "id": "3S-TASK-A",
+      "title": "亲子找一找：我家的聪明机器",
+      "type": "C",
+      "kind": "home-a",
+      "roles": [
+        "parent"
+      ],
+      "requiredFiles": [
+        "media",
+        "voice"
+      ],
+      "fields": {
+        "device_type": [
+          "扫地机器人",
+          "音箱",
+          "电视",
+          "其他"
+        ]
+      },
+      "taskCardVersion": "3S-A-1.0.0",
+      "reviewRequired": true,
+      "once": true,
+      "startOffsetDays": 0,
+      "step": 6
+    }
+  ],
+  "teacherOnly": [
+    "teach-data.json"
+  ]
+}

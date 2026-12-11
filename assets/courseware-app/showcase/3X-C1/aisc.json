@@ -1,0 +1,129 @@
+{
+  "aiscVersion": 2,
+  "courseId": "3X",
+  "cardId": "3X-C1",
+  "title": "AI 大挑战",
+  "entry": "index.html",
+  "steps": 12,
+  "contentVersion": "1.0.1",
+  "interactions": [
+    {
+      "id": "3X-C1-A1",
+      "kind": "light",
+      "via": "courseware",
+      "step": 1,
+      "title": "点亮问题贴"
+    },
+    {
+      "id": "3X-C1-A3-Q1",
+      "kind": "poll",
+      "via": "system",
+      "step": 3,
+      "title": "先猜：认出照片里的猫"
+    },
+    {
+      "id": "3X-C1-A3-Q2",
+      "kind": "poll",
+      "via": "system",
+      "step": 4,
+      "title": "先猜：听懂“播放一首歌”"
+    },
+    {
+      "id": "3X-C1-A3-Q3",
+      "kind": "poll",
+      "via": "system",
+      "step": 5,
+      "title": "先猜：数准一大把豆子"
+    },
+    {
+      "id": "3X-C1-A3-Q4",
+      "kind": "poll",
+      "via": "system",
+      "step": 6,
+      "title": "先猜：它说的话永远都对吗"
+    },
+    {
+      "id": "3X-C1-A3-Q5",
+      "kind": "poll",
+      "via": "system",
+      "step": 7,
+      "title": "先猜：替你决定举不举手"
+    },
+    {
+      "id": "3X-C1-A3-Q6",
+      "kind": "poll",
+      "via": "system",
+      "step": 8,
+      "title": "先猜：猜出你没告诉它的事"
+    },
+    {
+      "id": "3X-C1-A5",
+      "kind": "classify",
+      "via": "courseware",
+      "step": 10,
+      "title": "两栏清单"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "3X-C1-A4-VOICE",
+      "title": "代表复盘语音",
+      "type": "C",
+      "kind": "voice",
+      "roles": [
+        "teacher"
+      ],
+      "requiredFiles": [
+        "voice"
+      ],
+      "optionalFiles": [],
+      "step": 9
+    },
+    {
+      "id": "3X-C1-A5-VOICE",
+      "title": "补一个可核对的例子",
+      "type": "C",
+      "kind": "voice",
+      "roles": [
+        "teacher",
+        "follow",
+        "group"
+      ],
+      "requiredFiles": [
+        "voice"
+      ],
+      "optionalFiles": [],
+      "step": 10
+    },
+    {
+      "id": "3X-TASK-A",
+      "title": "亲子找一找：AI 说错啦",
+      "type": "C",
+      "kind": "home-a",
+      "roles": [
+        "parent"
+      ],
+      "requiredFiles": [
+        "voice"
+      ],
+      "optionalFiles": [
+        "photo"
+      ],
+      "once": true,
+      "reviewRequired": true,
+      "taskCardVersion": "3X-A-1.0.0",
+      "fields": {
+        "source_channel": [
+          "平台示例",
+          "自己遇到"
+        ]
+      },
+      "step": 11
+    }
+  ],
+  "exercisesFile": "exercises.json",
+  "teacherOnly": [
+    "teach-data.json",
+    "exercises.json"
+  ]
+}

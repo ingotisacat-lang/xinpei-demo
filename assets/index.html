@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- [BUG-A5 8.26#4 / 228] 只声明 svg 图标时，不支持/未及时解析 SVG favicon 的浏览器路径
+         （以及任何显式请求默认 /favicon.ico 的场景）此前无命中，落到 404/宿主兜底,
+         偶发闪回其他图标（如宿主环境缓存过的旧图标）后再纠正回来。补一份 .ico 静态兜底，
+         两者同时声明，消掉这条不确定的解析路径——纯静态资源改动，无 JS 逻辑参与图标切换。
+         [228 换标] 原 favicon.svg 是脚手架自带的紫色占位图，从来就不是本产品的标，已删除；
+         改用昕培探未纯图（阳版白底——16px 下白底比透明底看得清）PNG + ico 两声明，同一条兜底逻辑。 -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>昕培探未 · 教师端</title>
+    <!-- G1：图标全量自托管内联 SVG（components/Icon.jsx），Material Symbols CDN link 已移除——课中零公网依赖 -->
+    <!-- 文字字体栈走 @theme（Noto Sans SC → PingFang SC → system-ui），Noto woff2 自托管为后续 polish 项 -->
+    <script type="module" crossorigin src="/assets/main-Dt6-db6D.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/Icon-BhQz_I63.js">
+    <link rel="modulepreload" crossorigin href="/assets/WorkshopLoginShell-DRrZ9STE.js">
+    <link rel="modulepreload" crossorigin href="/assets/SubmissionTimeline-CQOwsK_-.js">
+    <link rel="modulepreload" crossorigin href="/assets/TenantContext-pnGPhJb4.js">
+    <link rel="stylesheet" crossorigin href="/assets/WorkshopLoginShell-DFQEw9VI.css">
+    <link rel="stylesheet" crossorigin href="/assets/TenantContext-C_gs-aHT.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-C5PXqao9.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

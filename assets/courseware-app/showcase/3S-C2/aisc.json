@@ -1,0 +1,92 @@
+{
+  "aiscVersion": 2,
+  "courseId": "3S",
+  "cardId": "3S-C2",
+  "title": "它也会犯错",
+  "entry": "index.html",
+  "steps": 7,
+  "contentVersion": "1.0.1",
+  "interactions": [
+    {
+      "id": "3S-C2-A3",
+      "kind": "causes",
+      "via": "courseware",
+      "step": 3,
+      "title": "两案例错因点选"
+    },
+    {
+      "id": "3S-C2-A4",
+      "kind": "vote",
+      "via": "courseware",
+      "step": 4,
+      "title": "班级妙招投票"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "3S-C2-A2",
+      "title": "课堂展示观察单",
+      "type": "C",
+      "kind": "observation",
+      "roles": [
+        "teacher"
+      ],
+      "fields": {
+        "level": [
+          "需提示完成",
+          "能独立完成"
+        ]
+      },
+      "step": 2
+    },
+    {
+      "id": "3S-C2-A4-NOTE",
+      "title": "机器为什么犯错（教师语音笔记）",
+      "type": "C",
+      "kind": "voice",
+      "roles": [
+        "teacher"
+      ],
+      "requiredFiles": [
+        "voice"
+      ],
+      "step": 4
+    },
+    {
+      "id": "3S-TASK-B",
+      "title": "亲子找一找：聪明机器犯错啦",
+      "type": "C",
+      "kind": "home-b",
+      "roles": [
+        "parent"
+      ],
+      "optionalFiles": [
+        "photo",
+        "voice"
+      ],
+      "anyFiles": [
+        "photo",
+        "voice"
+      ],
+      "fields": {
+        "fail_step": [
+          "没看到",
+          "认错了",
+          "没想到"
+        ],
+        "retry_result": [
+          "行了",
+          "还是不行"
+        ]
+      },
+      "taskCardVersion": "3S-B-1.0.0",
+      "reviewRequired": true,
+      "once": true,
+      "startOffsetDays": 1,
+      "step": 6
+    }
+  ],
+  "teacherOnly": [
+    "teach-data.json"
+  ]
+}

@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昕培探未 · Teacher App — Operation Manual v1.6</title>
+<style>
+:root{
+  --ink:#1c2a25; --ink-2:#4a5a53; --ink-3:#7b877f;
+  --paper:#f6f5f1; --card:#ffffff; --line:#e4e1d8; --line-2:#d4d0c4;
+  --accent:#166b52; --accent-2:#0e5a44; --accent-soft:#e6f1ec; --accent-line:#bcd8cd;
+  --amber:#8a5a00; --amber-soft:#fdf3dd; --amber-line:#eed9a8;
+  --red:#a03024; --red-soft:#fbeae7; --red-line:#eec6bf;
+  --blue:#1d4f7a; --blue-soft:#e8f0f7; --blue-line:#c2d6e8;
+  --mono:"SF Mono","JetBrains Mono","Cascadia Code",Consolas,"Noto Sans Mono",monospace;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+
+/* ---------- frame ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 20px;z-index:60}
+.topbar .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#1f8a66,#0e5a44);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:.5px;flex:0 0 auto}
+.topbar .t1{font-weight:700;font-size:15px;white-space:nowrap}
+.topbar .t2{font-family:var(--mono);font-size:11px;color:var(--ink-3);border:1px solid var(--line-2);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.topbar .sp{flex:1}
+.topbar .ver{font-family:var(--mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.layout{display:flex;min-height:100vh;padding-top:56px}
+nav.toc{position:fixed;top:56px;bottom:0;left:0;width:272px;overflow-y:auto;border-right:1px solid var(--line);background:var(--card);padding:16px 12px 40px;z-index:50}
+nav.toc .filter{width:100%;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;font-size:13px;font-family:var(--sans);background:var(--paper);color:var(--ink);outline:none;margin-bottom:12px}
+nav.toc .filter:focus{border-color:var(--accent)}
+nav.toc .grp{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;margin:16px 6px 6px}
+nav.toc a{display:block;padding:5px 9px;border-radius:7px;color:var(--ink-2);text-decoration:none;font-size:13.5px;line-height:1.4}
+nav.toc a:hover{background:var(--paper);color:var(--ink)}
+nav.toc a.on{background:var(--accent-soft);color:var(--accent-2);font-weight:650}
+nav.toc a.sub{padding-left:22px;font-size:12.8px}
+nav.toc .zh{color:var(--ink-3);font-size:12px;margin-left:4px}
+nav.toc a.on .zh{color:var(--accent)}
+main{margin-left:272px;flex:1;min-width:0}
+.page{max-width:900px;margin:0 auto;padding:34px 40px 120px}
+@media (max-width:1020px){nav.toc{display:none}main{margin-left:0}.page{padding:24px 18px 90px}}
+
+/* ---------- typography ---------- */
+h1{font-size:32px;line-height:1.25;letter-spacing:-.01em}
+h2{font-size:24px;letter-spacing:-.01em;margin:64px 0 6px;padding-top:18px;border-top:2px solid var(--ink);scroll-margin-top:76px}
+h2 .no{font-family:var(--mono);font-size:13px;color:var(--accent);display:block;margin-bottom:6px;letter-spacing:.08em}
+h2 .zh{display:block;font-size:14px;font-weight:500;color:var(--ink-3);margin-top:3px}
+h3{font-size:17.5px;margin:34px 0 10px;scroll-margin-top:76px}
+h3 .zh{font-weight:500;color:var(--ink-3);font-size:13.5px;margin-left:6px}
+h4{font-size:15px;margin:22px 0 8px}
+p{margin:10px 0;max-width:76ch}
+section p+p{margin-top:12px}
+a{color:var(--accent-2)}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+.lead{font-size:16.5px;color:var(--ink-2);max-width:74ch}
+
+/* ---------- components ---------- */
+.ui{display:inline-block;font-weight:650;font-size:.92em;background:#f2f1ec;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:7px;padding:0 7px;white-space:nowrap;line-height:1.55}
+.ui.go{background:var(--accent);border-color:var(--accent-2);color:#fff}
+.ui.red{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+.ui.dis{color:var(--ink-3);background:#f6f6f4;border-style:dashed}
+kbd{font-family:var(--mono);font-size:.82em;background:#fff;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.tier{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;vertical-align:1px}
+.tier.l0{background:#efece4;color:#6b6353;border:1px solid #ddd6c6}
+.tier.l1{background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-line)}
+.tier.l3{background:var(--accent-soft);color:var(--accent-2);border:1px solid var(--accent-line)}
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;border-radius:5px;padding:2px 7px;vertical-align:1px}
+.badge.soon{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+.badge.demo{background:var(--red-soft);color:var(--red);border:1px solid var(--red-line)}
+.badge.live{background:var(--accent-soft);color:var(--accent-2);border:1px solid var(--accent-line)}
+
+.box{border:1px solid var(--line);border-left-width:4px;border-radius:10px;background:var(--card);padding:12px 16px;margin:16px 0;max-width:80ch}
+.box .bt{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
+.box p{margin:4px 0}
+.box.tip{border-left-color:#1f8a66;background:#f4faf7}.box.tip .bt{color:#1f8a66}
+.box.note{border-left-color:var(--blue);background:#f4f8fc}.box.note .bt{color:var(--blue)}
+.box.warn{border-left-color:#c98a00;background:#fdf9ef}.box.warn .bt{color:var(--amber)}
+.box.stop{border-left-color:#c0392b;background:#fdf4f2}.box.stop .bt{color:var(--red)}
+
+ol.steps{counter-reset:st;list-style:none;margin:14px 0;max-width:80ch}
+ol.steps>li{counter-increment:st;position:relative;padding:0 0 16px 44px}
+ol.steps>li::before{content:counter(st);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+ol.steps>li::after{content:"";position:absolute;left:12.5px;top:30px;bottom:2px;width:1px;background:var(--line-2)}
+ol.steps>li:last-child::after{display:none}
+ol.steps b.st{display:block;font-size:15px}
+ul.plain{margin:8px 0 8px 20px;max-width:78ch}
+ul.plain li{margin:5px 0}
+
+table.tbl{border-collapse:collapse;width:100%;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+table.tbl th{background:#f1efe9;text-align:left;padding:8px 12px;font-size:12.5px;letter-spacing:.03em;border-bottom:1px solid var(--line-2)}
+table.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl td.c,table.tbl th.c{text-align:center}
+.ok{color:var(--accent-2);font-weight:700}
+.no2{color:var(--red);font-weight:700}
+.pa{color:var(--amber);font-weight:700}
+
+figure.fig{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;overflow:hidden}
+figure.fig svg{width:100%;height:auto;display:block;border-radius:6px}
+figure.fig figcaption{font-size:12.8px;color:var(--ink-3);margin-top:9px;padding:0 4px}
+figure.fig figcaption b{color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.legend span b{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;align-items:center;justify-content:center;margin-right:6px;vertical-align:-3px}
+
+.cover{background:linear-gradient(160deg,#123f31 0%,#166b52 60%,#1f8a66 100%);border-radius:16px;color:#eaf5f0;padding:44px 44px 38px;margin-bottom:8px}
+.cover .k{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:#a8d5c3;text-transform:uppercase}
+.cover h1{color:#fff;margin:10px 0 6px}
+.cover .zh{font-size:19px;color:#cfe8dd;font-weight:600}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;font-size:13px;color:#cfe8dd}
+.cover .meta b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#8fc4b0;text-transform:uppercase;margin-bottom:2px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:18px 0}
+.toc-grid a{display:block;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;text-decoration:none;color:var(--ink)}
+.toc-grid a:hover{border-color:var(--accent-line);background:var(--accent-soft)}
+.toc-grid .n{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.1em}
+.toc-grid .t{font-weight:650;font-size:14px;display:block}
+.toc-grid .z{font-size:12px;color:var(--ink-3)}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:2px}
+.toast{display:inline-block;font-size:13px;background:#20302a;color:#e8f1ec;border-radius:8px;padding:3px 12px;margin:2px 0}
+code{font-family:var(--mono);font-size:.86em;background:#efede7;border-radius:5px;padding:1px 5px}
+.mut{color:var(--ink-3)}
+
+@media print{
+  nav.toc,.topbar{display:none}
+  main{margin:0}
+  .layout{padding-top:0}
+  body{background:#fff}
+  h2{break-before:page}
+  .cover{border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">AI</div>
+  <div class="t1">昕培探未 · Teacher App — Operation Manual</div>
+  <div class="t2">教师端操作手册</div>
+  <div class="sp"></div>
+  <div class="ver">v1.6 · 2026-08-13</div>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc">
+  <input class="filter" id="tocFilter" type="text" placeholder="Filter sections…" aria-label="Filter table of contents">
+  <div class="grp">Manual</div>
+  <a href="#cover">Cover &amp; contents</a>
+  <a href="#ch1">1 · Overview <span class="zh">认识教师端</span></a>
+  <a href="#ch2">2 · Getting started <span class="zh">登录</span></a>
+  <a href="#ch3">3 · Workspace &amp; navigation <span class="zh">导航</span></a>
+  <div class="grp">Before class</div>
+  <a href="#ch4">4 · Course Library <span class="zh">资源库</span></a>
+  <a href="#ch5">5 · Class Management <span class="zh">班级管理</span></a>
+  <a href="#ch6">6 · Scheduling <span class="zh">排课表</span></a>
+  <a href="#ch7">7 · Starting a class <span class="zh">开始上课</span></a>
+  <div class="grp">In class</div>
+  <a href="#ch8">8 · Classroom Console <span class="zh">课堂控制台</span></a>
+  <a class="sub" href="#s8-layout">8.1 Screen layout</a>
+  <a class="sub" href="#s8-header">8.2 Header controls</a>
+  <a class="sub" href="#s8-flow">8.3 Lesson flow &amp; class codes</a>
+  <a class="sub" href="#s8-stage">8.4 Stage &amp; courseware</a>
+  <a class="sub" href="#s8-dock">8.5 Bottom toolbox</a>
+  <a class="sub" href="#s8-board">8.6 Blackboard</a>
+  <a class="sub" href="#s8-inter">8.7 Roll call, quiz &amp; poll</a>
+  <a class="sub" href="#s8-task">8.8 Tasks</a>
+  <a class="sub" href="#s8-msg">8.9 Messages</a>
+  <a class="sub" href="#s8-roster">8.10 Roster, groups &amp; controls</a>
+  <a class="sub" href="#s8-mark">8.11 Mark board</a>
+  <a class="sub" href="#s8-share">8.12 Casting &amp; student sharing</a>
+  <a class="sub" href="#s8-stagewin">8.13 Projection window</a>
+  <a class="sub" href="#s8-end">8.14 Ending class</a>
+  <div class="grp">After class</div>
+  <a href="#ch9">9 · Learning Analytics <span class="zh">学情分析</span></a>
+  <a href="#ch10">10 · PBL projects <span class="zh">项目学习</span></a>
+  <a href="#ch11">11 · Settings <span class="zh">设置</span></a>
+  <div class="grp">Reference</div>
+  <a href="#ch12">12 · Features by device tier</a>
+  <a href="#ch13">13 · Keyboard shortcuts</a>
+  <a href="#ch14">14 · Troubleshooting &amp; FAQ</a>
+  <a href="#ch15">15 · Known limitations</a>
+  <a href="#ch16">16 · Glossary 中英对照</a>
+</nav>
+
+<main>
+<div class="page">
+
+<!-- ================= COVER ================= -->
+<section id="cover">
+  <div class="cover">
+    <div class="k">昕培探未 · Delivery Document · 10-SEC</div>
+    <h1>Teacher App — Operation Manual</h1>
+    <div class="zh">昕培探未 教师端 · 操作手册</div>
+    <div class="meta">
+      <div><b>Manual version</b>v1.6</div>
+      <div><b>App version</b>教师端 0.1.0 (React + Vite)</div>
+      <div><b>Date</b>2026-08-13</div>
+      <div><b>Audience</b>Teachers &amp; trainers (培训学员)</div>
+      <div><b>Source of truth</b>Written against the shipped source code</div>
+    </div>
+  </div>
+
+  <p class="lead" style="margin-top:22px">This manual explains how to operate the <b>昕培探未 Teacher App</b> (教师端) end-to-end: signing in, preparing lessons in the Course Library, managing classes and schedules, running a live lesson from the Classroom Console, reviewing analytics afterwards, and configuring your account. The product's interface is in Chinese; throughout this manual every on-screen label is shown <b>exactly as it appears in the app</b> — for example <span class="ui go">进入课堂</span> (Enter Classroom) — so you can match instructions to the screen at a glance.</p>
+
+  <div class="toc-grid">
+    <a href="#ch1"><span class="n">CH 1</span><span class="t">Overview</span><span class="z">What the teacher app is · device tiers L0/L1/L3</span></a>
+    <a href="#ch2"><span class="n">CH 2</span><span class="t">Getting started</span><span class="z">Login · first-time password · logout</span></a>
+    <a href="#ch4"><span class="n">CH 4</span><span class="t">Course Library 资源库</span><span class="z">Lesson prep · materials · preview</span></a>
+    <a href="#ch5"><span class="n">CH 5</span><span class="t">Class Management 班级管理</span><span class="z">Roster · PIN strips · course binding</span></a>
+    <a href="#ch7"><span class="n">CH 7</span><span class="t">Starting a class</span><span class="z">The 现在上课 entry flow</span></a>
+    <a href="#ch8"><span class="n">CH 8</span><span class="t">Classroom Console 课堂控制台</span><span class="z">Stage · toolbox · interactions · messaging</span></a>
+    <a href="#ch9"><span class="n">CH 9</span><span class="t">Learning Analytics 学情分析</span><span class="z">Alerts · score distribution · student profiles</span></a>
+    <a href="#ch12"><span class="n">CH 12</span><span class="t">Tier reference</span><span class="z">What L0 / L1 / L3 classrooms can use</span></a>
+  </div>
+
+  <div class="box note">
+    <span class="bt">How to read this manual</span>
+    <p><span class="ui">Chip like this</span> = a button or label exactly as printed in the app &nbsp;·&nbsp; <kbd>Esc</kbd> = a key you press &nbsp;·&nbsp; <span class="toast">课程已结束</span> = a toast (transient message) the app shows &nbsp;·&nbsp; <span class="tier l0">L0</span> <span class="tier l1">L1</span> <span class="tier l3">L3</span> = classroom device tiers (see §1.3) &nbsp;·&nbsp; <span class="badge soon">COMING SOON</span> = visible in the app but not yet enabled &nbsp;·&nbsp; <span class="badge demo">DEMO DATA</span> = the screen shows sample data pending backend hookup.</p>
+  </div>
+</section>
+
+<!-- ================= CH 1 ================= -->
+<section id="ch1">
+  <h2><span class="no">CHAPTER 1</span>Overview<span class="zh">认识教师端 — what the Teacher App is and the ideas behind it</span></h2>
+
+  <p>The Teacher App is the teacher-facing web client of the 昕培探未 classroom platform. You use it on your own computer — typically a laptop connected to the classroom projector as an extended display. It is one of several coordinated clients:</p>
+
+  <table class="tbl">
+    <tr><th>Client</th><th>Who uses it</th><th>Where it runs</th></tr>
+    <tr><td><b>Teacher App</b> 教师端 <span class="mut">(this manual)</span></td><td>Teachers</td><td>Your browser — the app's main address (<code>/</code>)</td></tr>
+    <tr><td>Projection window 放映窗口</td><td>The class (big screen)</td><td>A separate window you open from the console and drag to the projector (<code>/stage</code>)</td></tr>
+    <tr><td>Student App 学生端</td><td>Students on L1/L3 devices</td><td><code>/student.html</code> — L3: class code → name → PIN; L1 group device: class code → group</td></tr>
+    <tr><td>Admin Console 管理端</td><td>School administrators</td><td><code>/admin.html</code> — school setup, staff &amp; student accounts</td></tr>
+  </table>
+
+  <p>Everything the class sees is <b>driven by you</b>: the projection window and student devices follow the console over a live event stream. If your console page reloads, the projection window keeps running and re-synchronises automatically — the server is the single source of truth for class state.</p>
+
+  <h3>1.1 A teacher's workflow at a glance</h3>
+  <p>The app is organised around a deliberately simple loop, and each stage has exactly one home:</p>
+  <table class="tbl">
+    <tr><th>Stage</th><th>Where it happens</th><th>Rule to remember</th></tr>
+    <tr><td>Prepare 备课</td><td><span class="ui">资源库</span> Course Library (Ch 4)</td><td>Prep happens <i>only</i> in the Library — 备课在资源库进行</td></tr>
+    <tr><td>Organise 管理</td><td><span class="ui">班级管理</span> Class Management (Ch 5) &amp; scheduling (Ch 6)</td><td>Bind courses to a class here, or they won't be offered at class start</td></tr>
+    <tr><td>Teach 上课</td><td><span class="ui">课堂</span> class entry → Classroom Console (Ch 7–8)</td><td>Class starts <i>only</i> from the entry page — other pages' <span class="ui go">去开课</span> buttons just take you there</td></tr>
+    <tr><td>Review 复盘</td><td><span class="ui">学情分析</span> Analytics (Ch 9) — opens automatically after class</td><td>Ending class always lands you here</td></tr>
+  </table>
+
+  <h3>1.2 One console, many classrooms<span class="zh">设备等级</span></h3>
+  <p>Not every classroom has student devices, so each <b>class</b> (班级) carries a <b>device tier</b> (教室设备等级) configured in Class Management. The console automatically shows or hides features to match — buttons that don't apply to your classroom simply don't appear, so your screen may differ slightly from a colleague's.</p>
+
+  <table class="tbl">
+    <tr><th style="width:90px">Tier</th><th>Classroom setup</th><th>In-app description (verbatim)</th></tr>
+    <tr><td><span class="tier l0">L0</span> 纸笔</td><td>No student terminals — paper &amp; pen plus the big screen.</td><td><span class="ui">无学生终端</span> — 纸笔课堂——互动走口答/纸笔，底栏提供「答案揭示」</td></tr>
+    <tr><td><span class="tier l1">L1</span> 小组</td><td>One shared device per group.</td><td><span class="ui">小组共享终端</span> — 每组一台——任务按组分发，小组面板优先</td></tr>
+    <tr><td><span class="tier l3">L3</span> 终端</td><td>One device per student.</td><td><span class="ui">人手一台</span> — 全功能——通讯录/私聊/逐人任务与全员应答可用</td></tr>
+  </table>
+
+  <p>Chapter 12 has the complete feature-by-tier matrix. When this manual marks a section <span class="tier l1">L1</span> <span class="tier l3">L3</span>, teachers in <span class="tier l0">L0</span> classrooms will not see that feature — that is by design, not a fault.</p>
+
+  <div class="box tip">
+    <span class="bt">Tip · Which tier am I in?</span>
+    <p>The tier badge is shown next to the logo in the console header, on class cards at class entry, and on schedule blocks. To change a classroom's tier, see §5.2 — changes take effect at the <i>next</i> class start (改动对正在进行的课堂不生效).</p>
+  </div>
+
+  <h3>1.3 What you need</h3>
+  <ul class="plain">
+    <li>A modern desktop browser (Chrome/Edge recommended). The console is built for a laptop/desktop screen, with the projector attached as an <b>extended display</b> (扩展屏).</li>
+    <li>A staff account issued by your school administrator (账号/工号 + password). There is no self-registration.</li>
+    <li><b>Allow pop-ups</b> for the app's address — printing PIN strips, printing materials and opening the projection window all use new windows (§14).</li>
+    <li>Microphone permission only if you use in-class audio recording (§8.5).</li>
+  </ul>
+
+  <div class="box note">
+    <span class="bt">Multi-school deployments</span>
+    <p>If your school runs on a shared 昕培探未 platform, use the exact link given by your administrator — it may carry a school selector such as <code>?school=yourschool</code>. Open that link once and the app remembers your school on that browser.</p>
+  </div>
+</section>
+
+<!-- ================= CH 2 ================= -->
+<section id="ch2">
+  <h2><span class="no">CHAPTER 2</span>Getting started<span class="zh">登录与账号 — signing in, first-time password, signing out</span></h2>
+
+  <h3>2.1 Signing in<span class="zh">登录</span></h3>
+  <p>Open the Teacher App address in your browser. If you are not signed in you'll see the login card carrying the <b>昕培探未</b> mark with the prompt <i>教师端 · 请使用学校发放的账号登录</i> ("sign in with the account issued by your school").</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 960 430" role="img" aria-label="Login screen wireframe">
+    <rect width="960" height="430" fill="#eef0ee"/>
+    <rect x="300" y="38" width="360" height="354" rx="14" fill="#ffffff" stroke="#dcd9d0"/>
+    <rect x="446" y="66" width="68" height="42" rx="10" fill="#166b52"/>
+    <text x="480" y="93" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">AI</text>
+    <text x="480" y="140" font-size="17" font-weight="700" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">昕培探未 · 教师端</text>
+    <text x="480" y="162" font-size="11.5" fill="#7b877f" text-anchor="middle" font-family="sans-serif">请使用学校发放的账号登录</text>
+    <text x="340" y="196" font-size="11.5" fill="#4a5a53" font-family="sans-serif">账号 / 工号</text>
+    <rect x="340" y="204" width="280" height="36" rx="8" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="352" y="227" font-size="12" fill="#a9a294" font-family="sans-serif">如 teacher</text>
+    <text x="340" y="266" font-size="11.5" fill="#4a5a53" font-family="sans-serif">密码</text>
+    <rect x="340" y="274" width="280" height="36" rx="8" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="352" y="297" font-size="12" fill="#a9a294" font-family="sans-serif">密码</text>
+    <rect x="340" y="326" width="280" height="38" rx="9" fill="#166b52"/>
+    <text x="480" y="350" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">登 录</text>
+    <text x="480" y="382" font-size="10.5" fill="#7b877f" text-anchor="middle" font-family="sans-serif">忘记密码请联系学校管理员重置</text>
+  </svg>
+  <figcaption><b>Fig 2-1 · Login screen.</b> Fields: <span class="ui">账号 / 工号</span> (account / staff ID) and <span class="ui">密码</span> (password); submit with <span class="ui go">登录</span>. The footer reminds you: <i>忘记密码请联系学校管理员重置</i> — forgotten passwords are reset by the school administrator.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><b class="st">Enter your account</b>In <span class="ui">账号 / 工号</span>, type the staff ID your school gave you (e.g. <code>teacher</code>).</li>
+    <li><b class="st">Enter your password</b>Type it in <span class="ui">密码</span>. The <span class="ui go">登录</span> button stays disabled until both fields are filled; while submitting it reads <span class="ui">登录中…</span>.</li>
+    <li><b class="st">You land on the class entry page</b>After sign-in the app opens the workspace (Chapter 3). Sessions last <b>12 hours</b> from sign-in and are <b>not</b> extended by working — when one expires the app returns you to the login screen showing <span class="ui">登录已过期，请重新登录</span>; just sign in again (a brief network drop will <i>not</i> sign you out).</li>
+  </ol>
+
+  <div class="box warn">
+    <span class="bt">Wrong password? Count your tries</span>
+    <p>After a failed attempt the error message may show how many tries remain, e.g. <i>…（还可尝试 N 次）</i>. <b>Five consecutive failures lock the account for 10 minutes.</b> If the account is disabled entirely, contact your administrator.</p>
+  </div>
+
+  <h3>2.2 First sign-in: set a new password<span class="zh">首次登录改密</span></h3>
+  <p>Accounts are issued with a temporary password. On first sign-in the card switches to <i>首次登录，请设置新密码</i> and asks for:</p>
+  <ul class="plain">
+    <li><span class="ui">新密码（至少 6 位）</span> — new password, minimum 6 characters</li>
+    <li><span class="ui">确认新密码</span> — repeat it</li>
+  </ul>
+  <p>Confirm with <span class="ui go">设置新密码并进入</span>. Validation messages you may see: <i>新密码至少 6 位</i> (too short) and <i>两次输入的新密码不一致</i> (the two entries don't match).</p>
+
+  <div class="box note">
+    <span class="bt">Changing your password later</span>
+    <p>Self-service password change from Settings is <span class="badge soon">COMING SOON</span> (the button reads <span class="ui dis">修改密码 · 即将上线</span>). Until then, ask your administrator to reset your password from the Admin Console.</p>
+  </div>
+
+  <h3>2.3 Signing out<span class="zh">退出登录</span></h3>
+  <ol class="steps">
+    <li><b class="st">Open the account menu</b>Click your avatar block at the <b>bottom of the sidebar</b> (your name + subject).</li>
+    <li><b class="st">Choose 退出登录</b>The red menu item <span class="ui red">退出登录</span> opens a confirmation: <i>确定要退出当前账号吗？</i> with <span class="ui">取消</span> / <span class="ui red">确认退出</span>.</li>
+    <li><b class="st">Confirm</b>The app signs you out and returns to the login screen.</li>
+  </ol>
+
+  <div class="box tip">
+    <span class="bt">Both sign-out paths fully end your session</span>
+    <p>The <span class="ui">退出登录</span> entries in the sidebar avatar menu <b>and</b> at the bottom of Settings → 账号与安全 both clear your credentials and end the session on the server (fixed in the v0.1 batch-1 update). On a shared computer, either path is safe.</p>
+  </div>
+</section>
+
+<!-- ================= CH 3 ================= -->
+<section id="ch3">
+  <h2><span class="no">CHAPTER 3</span>Workspace &amp; navigation<span class="zh">工作台与侧栏 — finding your way around</span></h2>
+
+  <p>Outside of class, every page shares the same frame: a slim <b>sidebar</b> on the left labelled <span class="ui">工作台</span> (workbench) and the page content on the right. The console during class is full-screen and has no sidebar.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 960 470" role="img" aria-label="Workspace wireframe with sidebar and course library">
+    <rect width="960" height="470" fill="#f2f1ec"/>
+    <!-- sidebar -->
+    <rect x="0" y="0" width="200" height="470" fill="#ffffff" stroke="#e4e1d8"/>
+    <rect x="14" y="14" width="30" height="30" rx="8" fill="#166b52"/>
+    <text x="29" y="34" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">AI</text>
+    <text x="52" y="28" font-size="12.5" font-weight="700" fill="#1c2a25" font-family="sans-serif">昕培探未</text>
+    <text x="52" y="41" font-size="9" fill="#7b877f" font-family="monospace">教师端</text>
+    <text x="16" y="72" font-size="9.5" fill="#7b877f" font-family="monospace" letter-spacing="2">工作台</text>
+    <rect x="8" y="82" width="184" height="30" rx="7" fill="#e6f1ec"/>
+    <text x="20" y="101" font-size="12.5" font-weight="650" fill="#0e5a44" font-family="sans-serif">▦  资源库</text>
+    <text x="176" y="101" font-size="11" fill="#0e5a44" text-anchor="end" font-family="monospace">6</text>
+    <text x="20" y="133" font-size="12.5" fill="#4a5a53" font-family="sans-serif">▶  课堂</text>
+    <text x="20" y="163" font-size="12.5" fill="#4a5a53" font-family="sans-serif">👥 班级管理</text>
+    <text x="176" y="163" font-size="11" fill="#7b877f" text-anchor="end" font-family="monospace">4</text>
+    <text x="20" y="193" font-size="12.5" fill="#4a5a53" font-family="sans-serif">📊 学情分析</text>
+    <text x="176" y="193" font-size="11" font-weight="700" fill="#166b52" text-anchor="end" font-family="monospace">3</text>
+    <text x="20" y="223" font-size="12.5" fill="#4a5a53" font-family="sans-serif">🧩 PBL</text>
+    <rect x="150" y="211" width="34" height="15" rx="4" fill="#e6f1ec"/>
+    <text x="167" y="222" font-size="9" font-weight="700" fill="#0e5a44" text-anchor="middle" font-family="monospace">NEW</text>
+    <line x1="8" y1="404" x2="192" y2="404" stroke="#e4e1d8"/>
+    <circle cx="26" cy="432" r="14" fill="#166b52"/>
+    <text x="26" y="437" font-size="12" fill="#fff" text-anchor="middle" font-family="sans-serif">王</text>
+    <text x="48" y="429" font-size="12" font-weight="650" fill="#1c2a25" font-family="sans-serif">王老师</text>
+    <text x="48" y="443" font-size="9.5" fill="#7b877f" font-family="sans-serif">信息技术</text>
+    <text x="184" y="437" font-size="11" fill="#7b877f" text-anchor="end" font-family="sans-serif">︿</text>
+    <!-- main -->
+    <text x="228" y="46" font-size="20" font-weight="800" fill="#1c2a25" font-family="sans-serif">资源库</text>
+    <text x="228" y="68" font-size="11.5" fill="#7b877f" font-family="sans-serif">选一门课，展开备课视图，准备好就开始上课。</text>
+    <rect x="620" y="30" width="200" height="32" rx="8" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="632" y="50" font-size="11" fill="#a9a294" font-family="sans-serif">🔍 搜索课程或知识点…</text>
+    <rect x="836" y="30" width="96" height="32" rx="8" fill="#f2f1ec" stroke="#d4d0c4" stroke-dasharray="3 3"/>
+    <text x="884" y="50" font-size="11.5" fill="#7b877f" text-anchor="middle" font-family="sans-serif">新建课程</text>
+    <rect x="228" y="88" width="52" height="24" rx="12" fill="#1c2a25"/>
+    <text x="254" y="104" font-size="11" fill="#fff" text-anchor="middle" font-family="sans-serif">全部</text>
+    <rect x="288" y="88" width="64" height="24" rx="12" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="320" y="104" font-size="11" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">七年级</text>
+    <rect x="360" y="88" width="52" height="24" rx="12" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="386" y="104" font-size="11" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">草稿</text>
+    <text x="228" y="146" font-size="12" font-weight="700" fill="#4a5a53" font-family="sans-serif">七年级 · 2 门</text>
+    <!-- course cards -->
+    <g>
+      <rect x="228" y="160" width="342" height="150" rx="12" fill="#ffffff" stroke="#e4e1d8"/>
+      <text x="246" y="188" font-size="10.5" fill="#7b877f" font-family="sans-serif">信息科技 · 七年级</text>
+      <rect x="500" y="174" width="52" height="18" rx="9" fill="#e6f1ec"/>
+      <text x="526" y="187" font-size="9.5" font-weight="700" fill="#0e5a44" text-anchor="middle" font-family="sans-serif">已发布</text>
+      <text x="246" y="214" font-size="15" font-weight="700" fill="#1c2a25" font-family="sans-serif">什么是人工智能</text>
+      <text x="246" y="238" font-size="10.5" fill="#7b877f" font-family="sans-serif">备课进度 8/12</text>
+      <rect x="246" y="246" width="306" height="6" rx="3" fill="#efede7"/>
+      <rect x="246" y="246" width="204" height="6" rx="3" fill="#1f8a66"/>
+      <text x="246" y="270" font-size="10" fill="#7b877f" font-family="sans-serif">下次上课 周三 第3节 10:00 · 七(2)班</text>
+      <rect x="246" y="280" width="70" height="24" rx="7" fill="#ffffff" stroke="#d4d0c4"/>
+      <text x="281" y="296" font-size="11" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">备课</text>
+      <rect x="324" y="280" width="80" height="24" rx="7" fill="#166b52"/>
+      <text x="364" y="296" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">去开课</text>
+    </g>
+    <g>
+      <rect x="590" y="160" width="342" height="150" rx="12" fill="#ffffff" stroke="#e4e1d8"/>
+      <text x="608" y="188" font-size="10.5" fill="#7b877f" font-family="sans-serif">信息科技 · 七年级</text>
+      <rect x="862" y="174" width="52" height="18" rx="9" fill="#f6f5f1" stroke="#d4d0c4"/>
+      <text x="888" y="187" font-size="9.5" font-weight="700" fill="#7b877f" text-anchor="middle" font-family="sans-serif">草稿</text>
+      <text x="608" y="214" font-size="15" font-weight="700" fill="#1c2a25" font-family="sans-serif">火星科考 · 机器学习入门</text>
+      <text x="608" y="238" font-size="10.5" fill="#7b877f" font-family="sans-serif">备课进度 3/10</text>
+      <rect x="608" y="246" width="306" height="6" rx="3" fill="#efede7"/>
+      <rect x="608" y="246" width="92" height="6" rx="3" fill="#1f8a66"/>
+      <rect x="608" y="280" width="70" height="24" rx="7" fill="#ffffff" stroke="#d4d0c4"/>
+      <text x="643" y="296" font-size="11" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">备课</text>
+      <rect x="686" y="280" width="80" height="24" rx="7" fill="#166b52"/>
+      <text x="726" y="296" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">去开课</text>
+    </g>
+    <rect x="228" y="330" width="704" height="120" rx="12" fill="#ffffff" stroke="#e4e1d8" stroke-dasharray="4 4"/>
+    <text x="580" y="395" font-size="12" fill="#a9a294" text-anchor="middle" font-family="sans-serif">…更多课程卡片…</text>
+  </svg>
+  <figcaption><b>Fig 3-1 · The workspace.</b> Sidebar (left) with the 工作台 menu, your account block at the bottom, and — shown here — the Course Library page. Counts beside menu items are live (number of courses, classes, analytics alerts).</figcaption>
+  </figure>
+
+  <h3>3.1 The sidebar menu<span class="zh">侧栏</span></h3>
+  <table class="tbl">
+    <tr><th>Menu item</th><th>Opens</th><th>Badge / count</th></tr>
+    <tr><td><span class="ui">资源库</span> Course Library</td><td>Browse courses &amp; prepare lessons (Ch 4)</td><td>Number of courses</td></tr>
+    <tr><td><span class="ui">课堂</span> Classroom</td><td>The class entry page 现在上课 (Ch 7)</td><td>—</td></tr>
+    <tr><td><span class="ui">班级管理</span> Class Management</td><td>Classes, roster, PINs, course binding (Ch 5)</td><td>Number of classes</td></tr>
+    <tr><td><span class="ui">学情分析</span> Learning Analytics</td><td>Results &amp; alerts (Ch 9)</td><td>Open alert count — highlighted when attention is needed</td></tr>
+    <tr><td><span class="ui">PBL</span></td><td>Project-based learning (Ch 10) — <b>off by default</b> until its backend ships; appears only for schools where the platform has enabled it</td><td><span class="badge soon">GATED</span></td></tr>
+  </table>
+  <ul class="plain">
+    <li><b>Collapse / expand</b> — the arrow button at the top shrinks the sidebar to icons only (<span class="ui">收起侧栏</span> / <span class="ui">展开侧栏</span>). When collapsed, hover an icon to see its name fly out. The app remembers your choice.</li>
+    <li><b>Settings lives in the account menu</b>, not the main menu: click your avatar block → <span class="ui">设置</span> (opens the Settings dialog, Ch 11) or <span class="ui">帮助与反馈</span> (same dialog, opened at Help).</li>
+    <li>Navigation performs a full page load — filters, search text and expanded views don't carry over when you switch pages, so finish what you're doing before navigating away.</li>
+    <li>Menu items are governed by your school's plan, and strictly so: features not enabled for your school stay hidden (including when the network briefly fails). PBL is currently off by default platform-wide; opening its address directly shows a courteous <i>该功能未开通</i> page.</li>
+  </ul>
+
+  <div class="box note">
+    <span class="bt">Why is 课堂 never highlighted?</span>
+    <p>The class entry page uses its own full-width layout without the sidebar, so the <span class="ui">课堂</span> item never shows an active state. That's normal.</p>
+  </div>
+</section>
+
+<!-- ================= CH 4 ================= -->
+<section id="ch4">
+  <h2><span class="no">CHAPTER 4</span>Course Library<span class="zh">资源库 — browsing courses and preparing lessons</span></h2>
+
+  <p>The Library is your prep workbench: browse the school's courses, open a course's <b>prep view</b> to review each lesson's outline and materials, download or print paper handouts, test-play the slides, and jump to class start when you're ready. Its subtitle says it plainly: <i>选一门课，展开备课视图，准备好就开始上课。</i></p>
+
+  <h3>4.1 Browsing and searching</h3>
+  <ul class="plain">
+    <li><b>Search</b> — the box <span class="ui">搜索课程或知识点…</span> matches course titles, subject, grade and description. A result line shows <i>搜索“…” · 命中 N 门课程</i>.</li>
+    <li><b>Filters</b> — chips for <span class="ui">全部</span>, each grade, and <span class="ui">草稿</span> (drafts). Courses are grouped by grade with headers like <i>七年级 · 2 门</i>.</li>
+    <li><b>Continue prep</b> — when you have partly-prepared courses, a <span class="ui">继续备课</span> strip appears first with up to three cards showing <i>x/y 课时已备 · 还差 N</i> so you can resume where you left off.</li>
+    <li><b>Course cards</b> — show subject/grade, status (<span class="ui">已发布</span> published / <span class="ui">草稿</span> draft), a 备课进度 prep-progress bar, and the next scheduled use (<i>下次上课 …</i>). Buttons: <span class="ui">备课</span> opens the prep view; <span class="ui go">去开课</span> jumps to class start with this course pre-selected (§7.2).</li>
+  </ul>
+  <div class="box note"><span class="bt">Coming soon</span><p><span class="ui dis">新建课程</span> and <span class="ui dis">编辑课程</span> are visible but disabled — the course editor ships later (tooltip: <i>课程编辑器即将上线 · 暂不可用</i>). Courses are currently provisioned by the platform.</p></div>
+
+  <h3>4.2 The prep view<span class="zh">备课视图</span></h3>
+  <p>Click <span class="ui">备课</span> on any course. The page becomes a two-column master–detail:</p>
+  <ul class="plain">
+    <li><b>Left · 课时大纲</b> (lesson outline) — every lesson with its number, title, content-type icon, duration, and a ✓-style icon when it contains a checkpoint; sub-activities are indented beneath.</li>
+    <li><b>Right · materials for the selected lesson</b> — three tabs: <span class="ui">教案</span> (teaching plan), <span class="ui">讲义</span> (handout/slides), <span class="ui">练习</span> (exercises), plus a persistent <span class="ui">全屏试播</span> full-screen preview button (§4.4).</li>
+  </ul>
+  <p>The 教案 tab highlights <span class="ui">本节重点</span> (key points, green) and <span class="ui">易错提醒</span> (common pitfalls, red). The 讲义 tab shows whether the deck is ready (<i>素材已就绪</i>) with a first-slide thumbnail. The 练习 tab lists in-class exercises, noting <i>本节含检测点</i> when the lesson has a checkpoint.</p>
+
+  <h3>4.3 Materials, printing and the paper bundle<span class="zh">下载 / 打印 / 打包</span></h3>
+  <p>Beneath the tabs, a document list mixes 教案 / 互动 / 讲义 / 练习 items, each tagged with the device tiers it applies to. Filter with the <span class="ui">适用场景</span> chips: <span class="ui">全部</span> · <span class="ui">L0 纸笔</span> · <span class="ui">L1 小组</span> · <span class="ui">L3 终端</span>. When you arrive from a specific class (via <span class="ui go">去开课</span> → <span class="ui">去备课 →</span>), the filter pre-selects that class's tier and a chip like <span class="ui">本班 L0 纸笔</span> appears by the title.</p>
+  <ul class="plain">
+    <li><b>Download / print</b> — each printable row has download and print icons. They're enabled only for downloadable, paper-tier materials; otherwise the tooltip explains (<i>该内容没有可打印材料</i> / <i>该版本不适用于 L0 纸笔打印</i> / <i>PDF 尚未转换完成</i>).</li>
+    <li><b>Interactive items</b> (互动) open in a new tab as a live preview of the HTML interactive courseware.</li>
+    <li><b>Paper bundle</b> — the strip <span class="ui">打包下载 PDF（L0 纸笔材料）</span> merges plan + handout + exercises into a single PDF: <i>教案纸笔版 + 讲义 + 练习合并单 PDF · 打印建议份数 = 班级人数 · 课件不进打包</i>. Click <span class="ui go">打包下载</span> (busy state <span class="ui">正在生成…</span>).</li>
+  </ul>
+  <div class="box warn"><span class="bt">Pop-ups must be allowed</span><p>Printing opens a new window. If nothing appears you'll see <span class="toast">浏览器阻止了打印窗口，请允许本站打开新窗口</span> — allow pop-ups for this site and retry.</p></div>
+
+  <h3>4.4 Full-screen test play<span class="zh">全屏试播</span></h3>
+  <p><span class="ui">全屏试播</span> plays the lesson's slide deck full-screen so you can rehearse. The top bar shows the course · lesson name, the marker <code>PREVIEW · 不产生课堂会话</code>, and <span class="ui">退出试播</span> (<kbd>Esc</kbd>). <b>Test play is completely safe</b>: it never creates a class session and never sends anything to students. It's available when the selected lesson has slide material (otherwise the button is disabled with <i>当前课时无课件素材，试播仅支持课件</i>).</p>
+</section>
+
+<!-- ================= CH 5 ================= -->
+<section id="ch5">
+  <h2><span class="no">CHAPTER 5</span>Class Management<span class="zh">班级管理 — classes, roster, PIN strips, course binding</span></h2>
+
+  <p>Open <span class="ui">班级管理</span> from the sidebar. The page shows one class at a time: pick it with the <b>class switcher</b> (click the big class name to drop down all classes grouped by grade, each with its student count). Below the name, a meta row shows <span class="ui">进行中</span>, homeroom teacher (班主任, or <i>未分配</i>), school year, student count and bound-course count. A yellow <b>to-do strip</b> (<span class="ui">待办 N</span>) surfaces gaps such as <i>N 名学生未分组</i> or <i>尚未绑定任何课程</i>, with <span class="ui">去处理 →</span> jumping to the right tab.</p>
+
+  <h3>5.1 Editing class details &amp; the device tier<span class="zh">编辑班级 · 设备等级</span></h3>
+  <ol class="steps">
+    <li><b class="st">Click 编辑班级</b>The header buttons become <span class="ui">取消</span> / <span class="ui go">保存</span>; the name and homeroom fields become editable.</li>
+    <li><b class="st">Set 教室设备等级</b>Choose one of the three tier cards — <span class="tier l0">L0</span> <span class="ui">无学生终端</span>, <span class="tier l1">L1</span> <span class="ui">小组共享终端</span>, <span class="tier l3">L3</span> <span class="ui">人手一台</span>. The page reminds you: <i>设备等级是教室的部署属性——每班配置一次，下次开课生效；不在课堂内随时切。</i></li>
+    <li><b class="st">Save</b>Click <span class="ui go">保存</span> → toast <span class="toast">已保存</span>. Tier changes apply from the <b>next</b> class start, never to a class in progress (<i>改动对正在进行的课堂不生效</i>).</li>
+  </ol>
+
+  <h3>5.2 Roster tab 花名册 — students &amp; PINs</h3>
+  <p>The roster table lists <span class="ui">姓名</span> / <span class="ui">学号</span> / <span class="ui">组别</span> / <span class="ui">状态</span>, searchable via <span class="ui">搜索姓名或学号…</span>. Group chips above summarise 分组 membership (ungrouped students show in warning yellow).</p>
+
+  <h4>Adding students <span class="mut">(from the school register)</span></h4>
+  <ol class="steps">
+    <li><b class="st">Click 添加学生</b>A dialog opens: <span class="ui">添加学生</span> — <i>从校册选择，无需手工录入</i> (pick from the school register; no manual typing).</li>
+    <li><b class="st">Search and tick</b>Use <span class="ui">搜索姓名或学号…</span>; the list shows each student's current home (<span class="ui">本班 · 已在册</span> = already yours, greyed out; otherwise their class name or <span class="ui">校册</span>). The list shows at most 40 rows — <b>search rather than scroll</b>.</li>
+    <li><b class="st">Confirm</b>Selected students collect in a tray; click <span class="ui go">添加 N 名学生</span> → toast <span class="toast">已添加 N 名学生</span>. Note: <i>添加后自动出现在花名册与点名册</i>.</li>
+  </ol>
+  <div class="box note"><span class="bt">If the list won't load</span><p>When the school register itself cannot be reached you now get <span class="ui">校册加载失败</span> · <i>无法读取学生名单</i> with a <span class="ui">重试</span> button — <b>not</b> a silent empty list. Distinguish it from <i>没有匹配的学生。</i>, which means the search genuinely matched nobody.</p></div>
+  <div class="box warn"><span class="bt">Adding = transferring</span><p>Adding a student who belongs to another class <b>moves</b> them into this class (it does not create a copy). Bulk CSV import/export of students is an <b>Admin Console</b> feature — ask your administrator for large intakes.</p></div>
+
+  <h4>PIN strips 课堂登录 PIN 条 <span class="tier l3">L3</span></h4>
+  <p>On <span class="tier l3">L3</span>, each student joins class with <b>class code (big screen) + their name + personal PIN</b> — so personal PINs matter for L3 classes. (<span class="tier l1">L1</span> group machines join with <b>class code + group</b> and need no personal PINs.) The <span class="ui">PIN 条</span> button opens the PIN dialog for this class: each row shows 学号 / 姓名 / status (<span class="ui">已设</span> set · <span class="ui">未设</span> unset) and a <span class="ui">重置</span> button. PINs are stored encrypted — <i>明文仅在重置那一刻返回一次</i>: the plain PIN is shown <b>once</b>, at reset, and never again.</p>
+  <ol class="steps">
+    <li><b class="st">Reset one student</b>Click <span class="ui">重置</span> → the new PIN appears inline in green — note it down or tell the student immediately.</li>
+    <li><b class="st">Reset the whole class &amp; print</b>Click <span class="ui">重置全班并打印</span>; it arms to a red <span class="ui red">确认：重置全班并打印？</span> for 3.5 s — click again to confirm. A print window opens with the strip sheet titled <i>{班级名} · 课堂登录 PIN 条</i>; cut the strips and hand them out. The sheet itself warns: <i>本清单仅此一份，系统不留明文。</i></li>
+  </ol>
+  <div class="box stop"><span class="bt">Irreversible</span><p>Resetting invalidates old PINs immediately — do it before class, not during. Students who mistype a PIN 5 times are locked for 10 minutes (<i>连错 5 次锁 10 分钟</i>); you can reset them here. If the print window doesn't open: <span class="toast">浏览器拦截了打印窗口</span> → allow pop-ups.</p></div>
+  <p class="mut">The roster's <span class="ui">分组管理</span> button is intentionally disabled — grouping happens <b>in class</b>, from the console's 小组 tab (§8.10): <i>分组在课堂右栏「小组」中管理（开课后操作）</i>.</p>
+
+  <h3>5.3 Course binding tab 课程绑定</h3>
+  <p>This tab decides <b>which courses the class can be taught</b>: <i>勾选要分配给本班的课程，进课堂时可直接选用。</i> Tick a course to bind it (each row shows 学科 · 年级 · N 课时 · 已备 x/y); bound rows gain a <span class="ui go">去开课</span> button that jumps straight to the start-class confirmation for this class + course (§7.2). Unbound classes cannot start a lesson — the entry page will tell you <i>该班级尚未绑定课程——去「班级管理 · 课程绑定」配置。</i></p>
+
+  <h3>5.4 Timetable tab 排课表 &amp; the school view</h3>
+  <p>The third tab embeds the schedule grid (Chapter 6) scoped to your context. The header button <span class="ui">全校课表</span> opens the school-wide timetable in a large dialog, with your own lessons highlighted.</p>
+  <p class="mut">The <span class="ui dis">新建班级</span> header button is disabled (<span class="badge soon">COMING SOON</span>) — classes are created by the school administrator.</p>
+</section>
+
+<!-- ================= CH 6 ================= -->
+<section id="ch6">
+  <h2><span class="no">CHAPTER 6</span>Scheduling<span class="zh">排课表 — the weekly grid</span></h2>
+
+  <p>The schedule is a Monday–Friday grid of 8 daily periods (第1节–第8节, 08:00–17:40). Each block shows the course name, then <i>班级 · 教师 · 教室</i>, plus the class's tier badge. Your own lessons (<span class="ui">我的课</span>) are highlighted with a green outline; the chips <span class="ui">我的课</span> / <span class="ui">全组</span> / grade filters dim or show others' lessons. Conflicting slots turn red and a counter like <span class="ui red">2 冲突</span> appears.</p>
+
+  <ol class="steps">
+    <li><b class="st">Add a lesson</b>Click an empty slot (hover hint: <i>拖放到此或点击添加</i>). In the <span class="ui">添加排课</span> dialog pick <span class="ui">班级</span> and <span class="ui">课程</span>, choose the <span class="ui">授课教师</span> (defaults to <i>默认（本人）</i> — pick a colleague for substitute teaching), optionally type the room (<span class="ui">教室</span>, e.g. 机房A), then <span class="ui go">添加</span> → <span class="toast">已添加排课</span>. Leaving class or course empty prompts <span class="toast">请选择班级和课程</span>.</li>
+    <li><b class="st">Move a lesson</b>Drag the block to another slot → <span class="toast">已调整排课</span>.</li>
+    <li><b class="st">Remove a lesson</b>Click the block, then <span class="ui red">删除此排课</span> — the button arms to <span class="ui red">确认：删除此排课？</span> for 3.5 seconds; click again to confirm (same two-step pattern as the whole-class PIN reset).</li>
+  </ol>
+
+  <div class="box note"><span class="bt">How the grid works</span><p>This is a <b>fixed weekly timetable</b> — the header reads <span class="ui">每周固定课表 · 周一至周五</span> and the same pattern repeats every week (no per-week variants yet). <span class="ui">我的课</span> highlighting is keyed to your signed-in account, so it survives name changes; entries created before the v0.1 batch-1 update fall back to name matching. There is no export/print here yet.</p></div>
+  <p>Scheduling matters beyond the grid: the entry page's smart suggestion (§7.3), the "今日课表" rail, and each course card's <i>下次上课</i> line are all computed from these entries.</p>
+</section>
+
+<!-- ================= CH 7 ================= -->
+<section id="ch7">
+  <h2><span class="no">CHAPTER 7</span>Starting a class<span class="zh">开始上课 — the entry flow</span></h2>
+
+  <p>There is exactly <b>one door into a live lesson</b>: the class entry page, opened from the sidebar's <span class="ui">课堂</span> item (or automatically when other pages' <span class="ui go">去开课</span> buttons send you there). The entry page does the thinking for you — <i>根据课表与上次进度计算——确认即进，无需逐步选择</i> — computing the most likely class and lesson from your timetable and last progress.</p>
+
+  <table class="tbl">
+    <tr><th>Where you start</th><th>Button</th><th>What happens</th></tr>
+    <tr><td>Sidebar</td><td><span class="ui">课堂</span></td><td>Entry page, step 1 (pick class)</td></tr>
+    <tr><td>Library course card / prep view</td><td><span class="ui go">去开课</span></td><td>Entry page with that course pre-selected</td></tr>
+    <tr><td>Class Management → 课程绑定 row</td><td><span class="ui go">去开课</span></td><td>Straight to step 2 for that class + course</td></tr>
+    <tr><td>Entry page → 今日课表 rail</td><td>click a period</td><td>Straight to step 2 for that scheduled class</td></tr>
+  </table>
+
+  <figure class="fig">
+  <svg viewBox="0 0 960 450" role="img" aria-label="Class entry page wireframe">
+    <rect width="960" height="450" fill="#f2f1ec"/>
+    <rect x="0" y="0" width="960" height="48" fill="#ffffff" stroke="#e4e1d8"/>
+    <rect x="18" y="12" width="24" height="24" rx="6" fill="#166b52"/>
+    <text x="30" y="28" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">AI</text>
+    <text x="50" y="29" font-size="12" font-weight="700" fill="#1c2a25" font-family="sans-serif">昕培探未</text>
+    <text x="112" y="29" font-size="9.5" fill="#7b877f" font-family="monospace">教师端</text>
+    <text x="160" y="29" font-size="11" fill="#7b877f" font-family="monospace">/ 开始上课</text>
+    <rect x="812" y="10" width="130" height="28" rx="7" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="862" y="28" font-size="11" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">返回工作台</text>
+    <rect x="908" y="15" width="28" height="18" rx="4" fill="#fff" stroke="#d4d0c4"/>
+    <text x="922" y="28" font-size="8.5" fill="#7b877f" text-anchor="middle" font-family="monospace">ESC</text>
+    <text x="40" y="92" font-size="24" font-weight="800" fill="#1c2a25" font-family="sans-serif">现在上课</text>
+    <text x="40" y="114" font-size="11.5" fill="#7b877f" font-family="sans-serif">根据课表与上次进度计算——确认即进，无需逐步选择。</text>
+    <!-- hero -->
+    <rect x="40" y="132" width="620" height="128" rx="14" fill="#ffffff" stroke="#bcd8cd" stroke-width="1.5"/>
+    <rect x="60" y="150" width="196" height="22" rx="11" fill="#e6f1ec"/>
+    <text x="158" y="165" font-size="10.5" font-weight="650" fill="#0e5a44" text-anchor="middle" font-family="sans-serif">课表 · 今天 第 3 节 · 10:00–10:45</text>
+    <text x="60" y="200" font-size="17" font-weight="800" fill="#1c2a25" font-family="sans-serif">七(2)班 · 什么是人工智能</text>
+    <rect x="316" y="186" width="34" height="17" rx="4" fill="#e8f0f7"/>
+    <text x="333" y="198" font-size="9.5" font-weight="700" fill="#1d4f7a" text-anchor="middle" font-family="monospace">L1</text>
+    <text x="60" y="224" font-size="11" fill="#7b877f" font-family="sans-serif">接着上次 · 第 5 课时</text>
+    <rect x="470" y="200" width="164" height="40" rx="10" fill="#166b52"/>
+    <text x="552" y="225" font-size="13.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">一键进入课堂</text>
+    <!-- other classes -->
+    <text x="40" y="292" font-size="11.5" font-weight="700" fill="#4a5a53" font-family="sans-serif">或选其他班级</text>
+    <g>
+      <rect x="40" y="304" width="300" height="112" rx="12" fill="#ffffff" stroke="#e4e1d8"/>
+      <text x="58" y="332" font-size="13.5" font-weight="700" fill="#1c2a25" font-family="sans-serif">七(1)班</text>
+      <rect x="118" y="319" width="34" height="17" rx="4" fill="#efece4"/>
+      <text x="135" y="331" font-size="9.5" font-weight="700" fill="#6b6353" text-anchor="middle" font-family="monospace">L0</text>
+      <text x="266" y="326" font-size="9.5" fill="#7b877f" text-anchor="end" font-family="sans-serif">上次上课 · 昨天</text>
+      <text x="58" y="354" font-size="10.5" fill="#7b877f" font-family="sans-serif">26 人 · 2 门课程</text>
+      <text x="58" y="374" font-size="10.5" fill="#7b877f" font-family="sans-serif">什么是人工智能 · 上到第 4 课时</text>
+      <text x="58" y="400" font-size="11" font-weight="650" fill="#0e5a44" font-family="sans-serif">选这个班 ›</text>
+    </g>
+    <g>
+      <rect x="356" y="304" width="300" height="112" rx="12" fill="#ffffff" stroke="#e4e1d8"/>
+      <text x="374" y="332" font-size="13.5" font-weight="700" fill="#1c2a25" font-family="sans-serif">八(3)班</text>
+      <rect x="140" y="319" width="0" height="0"/>
+      <rect x="434" y="319" width="34" height="17" rx="4" fill="#e6f1ec"/>
+      <text x="451" y="331" font-size="9.5" font-weight="700" fill="#0e5a44" text-anchor="middle" font-family="monospace">L3</text>
+      <text x="374" y="354" font-size="10.5" fill="#7b877f" font-family="sans-serif">30 人 · 1 门课程</text>
+      <text x="374" y="374" font-size="10.5" fill="#7b877f" font-family="sans-serif">尚未开过课</text>
+      <text x="374" y="400" font-size="11" font-weight="650" fill="#0e5a44" font-family="sans-serif">选这个班 ›</text>
+    </g>
+    <!-- today rail -->
+    <rect x="688" y="132" width="252" height="284" rx="14" fill="#ffffff" stroke="#e4e1d8"/>
+    <text x="706" y="160" font-size="10" fill="#7b877f" font-family="monospace" letter-spacing="1">TODAY · 周三 8/8</text>
+    <text x="706" y="182" font-size="12" font-weight="700" fill="#1c2a25" font-family="sans-serif">今日课表</text>
+    <rect x="702" y="196" width="224" height="52" rx="9" fill="#e6f1ec" stroke="#bcd8cd"/>
+    <text x="716" y="218" font-size="10.5" font-weight="700" fill="#0e5a44" font-family="sans-serif">第3节 10:00 · 七(2)班</text>
+    <text x="716" y="236" font-size="10" fill="#4a5a53" font-family="sans-serif">什么是人工智能 · 即将开始</text>
+    <rect x="702" y="256" width="224" height="52" rx="9" fill="#f6f5f1" stroke="#e4e1d8"/>
+    <text x="716" y="278" font-size="10.5" font-weight="700" fill="#4a5a53" font-family="sans-serif">第5节 14:00 · 八(3)班</text>
+    <text x="716" y="296" font-size="10" fill="#7b877f" font-family="sans-serif">火星科考 · 机器学习入门</text>
+    <text x="706" y="336" font-size="9.5" fill="#a9a294" font-family="sans-serif">课程块带设备等级徽标——点任意一节</text>
+    <text x="706" y="352" font-size="9.5" fill="#a9a294" font-family="sans-serif">直达该班选课确认。</text>
+  </svg>
+  <figcaption><b>Fig 7-1 · Class entry, step 1 (现在上课).</b> The hero card proposes today's most likely lesson with <span class="ui go">一键进入课堂</span>; other class cards and the 今日课表 rail cover every other case.</figcaption>
+  </figure>
+
+  <h3>7.1 Step 1 — pick the class<span class="zh">选班</span></h3>
+  <ul class="plain">
+    <li><b>Fast path</b> — if the app can compute your next lesson (timetable slot or most recent class), the hero card names it (e.g. <i>七(2)班 · 什么是人工智能</i>, <i>接着上次 · 第 5 课时</i>). <span class="ui go">一键进入课堂</span> starts it immediately, skipping step 2.</li>
+    <li><b>Manual path</b> — under <span class="ui">或选其他班级</span>, each class card shows its tier, size, courses and last progress (<i>上到第 N 课时</i> or <i>尚未开过课</i>). Click <span class="ui">选这个班</span>.</li>
+    <li><b>From today's timetable</b> — click any period in the right-hand 今日课表 rail to jump straight to that class's course confirmation.</li>
+    <li><kbd>Esc</kbd> goes back (to the workbench from step 1, to step 1 from step 2); the back button always shows an <kbd>ESC</kbd> chip.</li>
+  </ul>
+
+  <h3>7.2 Step 2 — confirm the course<span class="zh">选课确认</span></h3>
+  <p>The page asks <span class="ui">上哪门课？</span> and lists the class's <b>bound</b> courses as selectable cards. Each card tells you where you'll resume — <i>上次上到第 N 课时，本节继续</i>, or <i>未开课 · 从第 1 课时开始</i> — plus a prep-status line:</p>
+  <ul class="plain">
+    <li><b class="ok">Prepared</b> (green): <i>第 N 课时已备课 · 开课时按本班 L1 小组 自动装配小组终端材料</i> — materials are auto-assembled for your class's tier at start.</li>
+    <li><b class="pa">Not prepared</b> (yellow): <i>第 N 课时尚无备课记录</i> with a <span class="ui">去备课 →</span> shortcut into the Library. Lack of prep <b>does not block</b> starting — you can still teach freely with the blackboard and toolbox.</li>
+  </ul>
+  <p>Select a course and press <span class="ui go">进入课堂 · 第 N 课时</span>. The footer reminds you of the division of labour: <i>备课在资源库进行 · 此页只负责开课</i>.</p>
+
+  <div class="box note"><span class="bt">Two dialogs you might meet</span>
+  <p><b>确认进入课堂</b> — appears only when opening a class link that lacks the direct-entry flag (e.g. an old bookmark); it lists 班级 / 课程 / 当前排课 with <span class="ui">取消</span> / <span class="ui go">进入课堂</span>. <b>找不到这个班级 / 找不到这门课程</b> — the link points at a class or course that no longer exists (<i>可能是失效链接或换学期的旧收藏</i>); click <span class="ui">回课堂入口重新选择</span>.</p></div>
+
+  <p>Entering the classroom starts the session automatically — attendance opens, the class code is issued, and the console (Chapter 8) appears. There is no separate "start" button to press.</p>
+</section>
+
+<!-- ================= CH 8 ================= -->
+<section id="ch8">
+  <h2><span class="no">CHAPTER 8</span>The Classroom Console<span class="zh">课堂控制台 — running a live lesson</span></h2>
+
+  <p>The console is your cockpit during class. It fills the screen with the lesson stage in the centre, the lesson flow on the left, class panels on the right, and a permanent toolbox along the bottom. Everything students and the projector see follows what you do here.</p>
+
+  <h3 id="s8-layout">8.1 Screen layout</h3>
+
+  <figure class="fig">
+  <svg viewBox="0 0 960 560" role="img" aria-label="Classroom console layout wireframe">
+    <rect width="960" height="560" fill="#eceeec"/>
+    <!-- header -->
+    <rect x="0" y="0" width="960" height="52" fill="#ffffff" stroke="#e4e1d8"/>
+    <rect x="14" y="13" width="26" height="26" rx="7" fill="#166b52"/>
+    <text x="27" y="30" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">AI</text>
+    <text x="48" y="26" font-size="11.5" font-weight="700" fill="#1c2a25" font-family="sans-serif">昕培探未</text>
+    <text x="48" y="39" font-size="8.5" fill="#7b877f" font-family="monospace">教师端</text>
+    <rect x="118" y="17" width="34" height="18" rx="4" fill="#e8f0f7"/>
+    <text x="135" y="30" font-size="9.5" font-weight="700" fill="#1d4f7a" text-anchor="middle" font-family="monospace">L1</text>
+    <rect x="332" y="12" width="180" height="28" rx="14" fill="#f6f5f1" stroke="#e4e1d8"/>
+    <text x="422" y="30" font-size="11" fill="#1c2a25" text-anchor="middle" font-family="monospace">⏱ 12:36 · 出勤 24/26</text>
+    <g>
+      <rect x="528" y="12" width="150" height="28" rx="8" fill="#f6f5f1" stroke="#d4d0c4"/>
+      <rect x="578" y="15" width="48" height="22" rx="6" fill="#166b52"/>
+      <text x="551" y="30" font-size="10.5" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">候课</text>
+      <text x="602" y="30" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">上课</text>
+      <text x="653" y="30" font-size="10.5" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">课间</text>
+    </g>
+    <rect x="692" y="12" width="58" height="28" rx="8" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="721" y="30" font-size="10.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">放映</text>
+    <rect x="758" y="12" width="58" height="28" rx="8" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="787" y="30" font-size="10.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">消息</text>
+    <circle cx="812" cy="16" r="4" fill="#c0392b"/>
+    <circle cx="843" cy="26" r="12" fill="#166b52"/>
+    <text x="843" y="30" font-size="10" fill="#fff" text-anchor="middle" font-family="sans-serif">王</text>
+    <rect x="866" y="12" width="82" height="28" rx="8" fill="#fbeae7" stroke="#eec6bf"/>
+    <text x="907" y="30" font-size="10.5" font-weight="700" fill="#a03024" text-anchor="middle" font-family="sans-serif">结束授课</text>
+    <!-- left column -->
+    <rect x="0" y="52" width="240" height="432" fill="#ffffff" stroke="#e4e1d8"/>
+    <text x="16" y="78" font-size="11.5" font-weight="700" fill="#4a5a53" font-family="sans-serif">课程流程</text>
+    <g>
+      <rect x="12" y="90" width="216" height="40" rx="9" fill="#f6f5f1" stroke="#e4e1d8"/>
+      <circle cx="34" cy="110" r="9" fill="#1f8a66"/><text x="34" y="114" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif">✓</text>
+      <text x="52" y="114" font-size="10.5" fill="#4a5a53" font-family="sans-serif">导入 · 什么是智能？</text>
+      <rect x="12" y="138" width="216" height="40" rx="9" fill="#e6f1ec" stroke="#bcd8cd"/>
+      <circle cx="34" cy="158" r="9" fill="#166b52"/><text x="34" y="162" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif">2</text>
+      <text x="52" y="162" font-size="10.5" font-weight="700" fill="#0e5a44" font-family="sans-serif">讲解 · 图灵测试  +2</text>
+      <circle cx="216" cy="158" r="3.5" fill="#166b52"/>
+      <rect x="12" y="186" width="216" height="40" rx="9" fill="#ffffff" stroke="#e4e1d8"/>
+      <circle cx="34" cy="206" r="9" fill="#d4d0c4"/><text x="34" y="210" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif">3</text>
+      <text x="52" y="210" font-size="10.5" fill="#4a5a53" font-family="sans-serif">互动 · 分辨AI作品</text>
+      <rect x="12" y="234" width="216" height="40" rx="9" fill="#ffffff" stroke="#e4e1d8"/>
+      <circle cx="34" cy="254" r="9" fill="#d4d0c4"/><text x="34" y="258" font-size="9" fill="#fff" text-anchor="middle" font-family="sans-serif">4</text>
+      <text x="52" y="258" font-size="10.5" fill="#4a5a53" font-family="sans-serif">练习 · 随堂小测</text>
+    </g>
+    <rect x="12" y="432" width="104" height="34" rx="8" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="64" y="454" font-size="10.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">课堂码</text>
+    <rect x="124" y="432" width="104" height="34" rx="8" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="176" y="454" font-size="10.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">PIN码</text>
+    <!-- center -->
+    <rect x="252" y="64" width="404" height="26" rx="7" fill="#ffffff" stroke="#e4e1d8"/>
+    <circle cx="266" cy="77" r="3.5" fill="#1f8a66"/>
+    <text x="276" y="81" font-size="9.5" fill="#4a5a53" font-family="sans-serif">正在投影 · 扩展屏 · 放映窗口</text>
+    <rect x="424" y="68" width="44" height="18" rx="9" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="446" y="81" font-size="9" fill="#1c2a25" text-anchor="middle" font-family="monospace">4 / 12</text>
+    <rect x="476" y="68" width="100" height="18" rx="9" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="526" y="81" font-size="9" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">互动 | 讲义 | 视频</text>
+    <rect x="584" y="68" width="66" height="18" rx="9" fill="#e6f1ec" stroke="#bcd8cd"/>
+    <text x="617" y="81" font-size="8.5" fill="#0e5a44" text-anchor="middle" font-family="sans-serif">已交 8 · 公布结果</text>
+    <rect x="252" y="98" width="404" height="256" rx="10" fill="#20302a"/>
+    <text x="454" y="216" font-size="15" fill="#cfe8dd" text-anchor="middle" font-family="sans-serif">课件舞台 STAGE (16:9)</text>
+    <text x="454" y="240" font-size="10" fill="#8fc4b0" text-anchor="middle" font-family="sans-serif">幻灯 / 互动课件 / 视频 / 黑板</text>
+    <rect x="252" y="362" width="404" height="30" rx="8" fill="#ffffff" stroke="#e4e1d8"/>
+    <text x="266" y="381" font-size="9.5" fill="#7b877f" font-family="sans-serif">提词器 · 本页讲稿要点…</text>
+    <!-- right panel -->
+    <rect x="668" y="52" width="292" height="432" fill="#ffffff" stroke="#e4e1d8"/>
+    <g font-size="10.5" font-family="sans-serif">
+      <rect x="680" y="64" width="64" height="26" rx="7" fill="#e6f1ec"/>
+      <text x="712" y="81" font-weight="700" fill="#0e5a44" text-anchor="middle">标记板</text>
+      <rect x="750" y="64" width="64" height="26" rx="7" fill="#f6f5f1"/>
+      <text x="782" y="81" fill="#4a5a53" text-anchor="middle">通讯录</text>
+      <rect x="820" y="64" width="52" height="26" rx="7" fill="#f6f5f1"/>
+      <text x="846" y="81" fill="#4a5a53" text-anchor="middle">小组</text>
+      <rect x="878" y="64" width="66" height="26" rx="7" fill="#f6f5f1"/>
+      <text x="911" y="81" fill="#4a5a53" text-anchor="middle">AI支援</text>
+    </g>
+    <g>
+      <rect x="682" y="104" width="62" height="54" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="713" y="128" font-size="9.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">张伟</text><text x="713" y="146" font-size="8" fill="#1f8a66" text-anchor="middle" font-family="monospace">✓2 ★1</text>
+      <rect x="752" y="104" width="62" height="54" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="783" y="128" font-size="9.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">李娜</text><text x="783" y="146" font-size="8" fill="#8a5a00" text-anchor="middle" font-family="monospace">△1</text>
+      <rect x="822" y="104" width="62" height="54" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="853" y="128" font-size="9.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">王芳</text>
+      <rect x="892" y="104" width="52" height="54" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="918" y="128" font-size="9.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">陈杰</text><text x="918" y="146" font-size="8" fill="#a03024" text-anchor="middle" font-family="monospace">✗1</text>
+    </g>
+    <rect x="682" y="166" width="262" height="240" rx="8" fill="#fbfaf8" stroke="#eeeae1" stroke-dasharray="4 4"/>
+    <text x="813" y="290" font-size="10" fill="#a9a294" text-anchor="middle" font-family="sans-serif">…座位网格 / 名单 / 小组卡…</text>
+    <rect x="680" y="440" width="128" height="30" rx="8" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="744" y="459" font-size="10.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">全体静音</text>
+    <rect x="816" y="440" width="128" height="30" rx="8" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="880" y="459" font-size="10.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">全屏跟随</text>
+    <!-- bottom dock -->
+    <rect x="0" y="484" width="960" height="76" fill="#ffffff" stroke="#e4e1d8"/>
+    <g font-size="10.5" font-family="sans-serif" fill="#1c2a25">
+      <rect x="120" y="498" width="216" height="46" rx="10" fill="#f6f5f1" stroke="#e4e1d8"/>
+      <text x="156" y="526" text-anchor="middle">上一页</text><text x="228" y="526" text-anchor="middle">播放</text><text x="300" y="526" text-anchor="middle">下一页</text>
+      <rect x="348" y="498" width="216" height="46" rx="10" fill="#f6f5f1" stroke="#e4e1d8"/>
+      <text x="384" y="526" text-anchor="middle">点名</text><text x="456" y="526" text-anchor="middle">互动</text><text x="528" y="526" text-anchor="middle">任务</text>
+      <rect x="576" y="498" width="216" height="46" rx="10" fill="#f6f5f1" stroke="#e4e1d8"/>
+      <text x="612" y="526" text-anchor="middle">黑板</text><text x="684" y="526" text-anchor="middle">计时</text><text x="756" y="526" text-anchor="middle">投屏</text>
+      <rect x="804" y="498" width="88" height="46" rx="10" fill="#f6f5f1" stroke="#e4e1d8"/>
+      <text x="848" y="526" text-anchor="middle">录制</text>
+    </g>
+    <!-- callouts -->
+    <g font-family="sans-serif" font-size="11" font-weight="700">
+      <circle cx="600" cy="26" r="11" fill="#1c2a25"/><text x="600" y="30" fill="#fff" text-anchor="middle">1</text>
+      <circle cx="214" cy="72" r="11" fill="#1c2a25"/><text x="214" y="76" fill="#fff" text-anchor="middle">2</text>
+      <circle cx="454" cy="180" r="11" fill="#1c2a25"/><text x="454" y="184" fill="#fff" text-anchor="middle">3</text>
+      <circle cx="702" cy="186" r="11" fill="#1c2a25"/><text x="702" y="190" fill="#fff" text-anchor="middle">4</text>
+      <circle cx="90" cy="521" r="11" fill="#1c2a25"/><text x="90" y="525" fill="#fff" text-anchor="middle">5</text>
+    </g>
+  </svg>
+  <figcaption><b>Fig 8-1 · Console layout</b> (shown for an <span class="tier l1">L1</span> class).
+    <span class="legend">
+      <span><b>1</b>Header: timer · attendance · scene switch · 放映 · 消息 · 结束授课</span>
+      <span><b>2</b>课程流程 lesson flow + 课堂码 / PIN码</span>
+      <span><b>3</b>Stage (projected content) with monitor bar above, teleprompter below</span>
+      <span><b>4</b>Right panel: 标记板 · 通讯录 · 小组 · AI支援</span>
+      <span><b>5</b>Bottom toolbox (§8.5)</span>
+    </span>
+  </figcaption>
+  </figure>
+
+  <div class="box note"><span class="bt">Your screen may show fewer controls</span>
+  <p>In an <span class="tier l0">L0</span> classroom the console hides 消息, 课堂码 / PIN码, 通讯录, 任务, 投屏 and the panel function bar — see the tier matrix in Chapter 12.</p></div>
+
+  <h3 id="s8-header">8.2 Header controls</h3>
+  <ul class="plain">
+    <li><b>Clock &amp; attendance</b> — the centre pill shows elapsed time and <i>出勤 24/26</i> (online / roster). The elapsed counter restarts if you reload the console page.</li>
+    <li><b>Scene switch 候课 / 上课 / 课间</b> — sets what the class sees, on <b>both</b> the projection window <b>and</b> student devices: waiting screen (<i>上课准备中 · 请就座</i>), the lesson content, or the break screen (课间休息 + clock). Students who reload during a break come back to the break screen — the state is remembered. Toast confirms, e.g. <span class="toast">已切换放映窗口画面：上课（课件）</span>. Switch to <span class="ui">上课</span> when teaching begins.</li>
+    <li><b><span class="ui">放映</span> Projection</b> — opens the projection window (1280×720). Toast: <span class="toast">放映窗口已打开 — 拖到投影屏后双击全屏</span>. Drag it to the projector display and double-click for fullscreen. See §8.13.</li>
+    <li><b><span class="ui">消息</span> Messages</b> <span class="tier l1">L1</span> <span class="tier l3">L3</span> — toggles the message drawer; a red dot means unread items or pending requests (§8.9).</li>
+    <li><b><span class="ui red">结束授课</span> End class</b> — the one and only exit (§8.14).</li>
+  </ul>
+
+  <h3 id="s8-flow">8.3 Lesson flow &amp; class codes<span class="zh">课程流程 · 课堂码 · PIN码</span></h3>
+  <p>The left column lists your prepared lesson as <b>cards</b> (课程流程) — completed cards get a check, the current one a dot, and cards with sub-steps show <span class="ui">+N</span>. <b>Click any card (or sub-step) to jump the whole class there</b> — stage, projector and student devices follow. Card order is <b>locked during a live session</b> (a deliberate batch-1 change: every screen keeps the same sequence); re-ordering belongs to lesson prep, not mid-class.</p>
+  <p><span class="tier l1">L1</span> <span class="tier l3">L3</span> Below the cards sit <span class="ui">课堂码</span> (class code) and <span class="ui">PIN码</span>: full-screen helper pages for the join ritual — show the class code big on the stage for students to enter, and consult/reset PINs without leaving the room. The join ritual depends on the tier: <span class="tier l3">L3</span> each student joins with <b>class code → pick their name → personal PIN</b>; <span class="tier l1">L1</span> the group machine joins with <b>class code → pick the group</b>, then ticks who is present today (组内考勤) — no personal PINs.</p>
+
+  <h3 id="s8-stage">8.4 The stage &amp; courseware<span class="zh">课件舞台</span></h3>
+  <p>The centre stage always keeps a 16:9 frame — content is letterboxed, never cropped — and mirrors to the projection window. Above it, the <b>monitor bar</b> shows <span class="ui">正在投影</span> with a live dot, the page pill (e.g. <span class="ui">4 / 12</span>), and contextual controls.</p>
+
+  <h4>Turning pages</h4>
+  <ul class="plain">
+    <li><span class="ui">下一页</span> / <span class="ui">上一页</span> (bottom toolbox) advance <b>within</b> the current material first — slide pages or interactive steps — and only move to the next/previous lesson card at the boundary. One button, one mental model: "next".</li>
+    <li><kbd>→</kbd> / <kbd>←</kbd> turn slide pages from the keyboard while a slide deck is on stage.</li>
+    <li><b>Jump anywhere</b> — click the page pill <span class="ui">4 / 12</span> to open the thumbnail grid (<i>跳转到任意页 · N 页</i>); pages already taught are dimmed. Click a thumbnail to jump the class there.</li>
+    <li><b>Students may glance back</b> — student devices follow your page by default, but a student can browse back within the <i>current</i> material and tap <span class="ui">跟随老师</span> to return. When you need all eyes locked to your page, use <span class="ui">锁定随屏</span> (per student, §8.10) or <span class="ui">全屏跟随</span> (whole class, §8.12) — roll call, live questions and broadcasts take over student screens regardless.</li>
+  </ul>
+
+  <h4>Materials on a card 互动 / 讲义 / 视频</h4>
+  <p>When a lesson card carries more than one material, a segmented switcher appears in the monitor bar — <span class="ui">互动</span> (interactive), <span class="ui">讲义</span> (slides), <span class="ui">视频</span> (video). Switching changes what <b>everyone</b> sees, including the projector and student devices.</p>
+  <ul class="plain">
+    <li><b>Slides (讲义)</b> — pre-converted decks; while rendering you may briefly see <i>正在渲染课件…</i>. If a deck fails to load the stage offers <span class="ui">下载课件</span> to open the original file.</li>
+    <li><b>Interactive courseware (互动)</b> — HTML activities that run in step-lock with the class: your step changes and media play/pause are broadcast, and student/projector screens follow. While an interactive card is live, the monitor bar counts submissions: <span class="ui">已交 N · 公布结果</span> — click it to <b>reveal results on every screen</b> (disabled at zero: <i>暂无作答</i>). If loading stalls you'll see <i>课件加载失败 · 可能是网络问题或课件资源缺失</i> with <span class="ui">重试</span>.</li>
+    <li><b>Video (视频)</b> — use <span class="ui">播放</span> / <span class="ui">暂停</span> and <span class="ui">进10秒</span> (skip 10 s) in the toolbox. On non-video cards <span class="ui dis">播放</span> is intentionally disabled: <i>播放仅用于视频卡；课件翻页用上/下一页</i>.</li>
+    <li><b>No content on this card?</b> The stage shows <i>暂无预设内容，请使用左侧工具箱或黑板自由教学</i> — teach freely with the blackboard.</li>
+  </ul>
+
+  <h3 id="s8-dock">8.5 The bottom toolbox<span class="zh">底部工具栏</span></h3>
+  <p>Always visible, in four groups (greyed buttons simply don't apply to the current card or tier):</p>
+  <table class="tbl">
+    <tr><th>Group</th><th>Buttons</th><th>What they do</th></tr>
+    <tr><td>Navigate</td><td><span class="ui">上一页</span> <span class="ui">播放</span>/<span class="ui">暂停</span> <span class="ui">下一页</span> <span class="ui">进10秒</span></td><td>Page/step turning (§8.4); play controls appear for video cards; the play slot becomes <span class="ui red">收回共享</span> while a student is presenting (§8.12).</td></tr>
+    <tr><td>Interact</td><td><span class="ui">点名</span> <span class="ui">互动</span> <span class="ui">任务</span> <span class="mut">(L0: <span class="ui dis">答案揭示</span>)</span></td><td>Random roll call, quiz/poll centre, task hand-out (§8.7–8.8). On L0, 任务 is replaced by 答案揭示 — reserved for a later release.</td></tr>
+    <tr><td>Tools</td><td><span class="ui">黑板</span> <span class="ui">计时</span> <span class="ui">投屏</span></td><td>Blackboard overlay (§8.6), countdown timer, cast to student devices (§8.12). 投屏 is hidden on L0.</td></tr>
+    <tr><td>Record</td><td><span class="ui">录制</span> / <span class="ui red">停止</span></td><td>Records <b>your microphone audio</b>; a <span class="ui red">REC 00:00</span> badge shows while recording. On stop, the recording downloads to your computer as a <code>.webm</code> file (nothing is uploaded). If prompted, grant mic permission — otherwise <span class="toast">麦克风授权失败</span>.</td></tr>
+  </table>
+
+  <h3 id="s8-board">8.6 Blackboard<span class="zh">黑板</span></h3>
+  <p><span class="ui">黑板</span> slides a full writing surface over the stage — and onto every screen: students and the projector see a live, read-only mirror of exactly your view. The monitor bar and teleprompter hide to give you room. A vertical toolbar sits on the left:</p>
+  <table class="tbl">
+    <tr><th>Group</th><th>Tools (tooltip verbatim)</th></tr>
+    <tr><td>Write</td><td>笔（P）· 再点选颜色粗细 &nbsp;·&nbsp; 荧光笔（再点选色） &nbsp;·&nbsp; 橡皮（E） &nbsp;·&nbsp; 形状 · 再点换形状（连续绘制，Esc 退出） &nbsp;·&nbsp; 文本（T） &nbsp;·&nbsp; 激光笔（K）· 讲解指示不留痕</td></tr>
+    <tr><td>Canvas</td><td>选择（V） &nbsp;·&nbsp; 平移画布（H） &nbsp;·&nbsp; 底色与网格 — board colours 白色 / 绿色 / 黑色 / 蓝色 + 网格线 grid toggle</td></tr>
+    <tr><td>Actions</td><td>撤销（Cmd+Z） &nbsp;·&nbsp; 重做（Shift+Cmd+Z） &nbsp;·&nbsp; 清空黑板 — a two-step confirm: the button arms red (<i>再点一次确认清空（全班同步）</i>) for 3 s</td></tr>
+    <tr><td>Exit</td><td><span class="ui dis">AI 整理板书 · 即将上线</span> &nbsp;·&nbsp; 关闭黑板 · 回到课件</td></tr>
+  </table>
+  <ul class="plain">
+    <li><b>Second click = options.</b> Click the pen or highlighter again to pick colour and thickness; click the shape tool again to choose 矩形（R）/ 菱形（D）/ 椭圆（O）/ 箭头（A）/ 直线（L）. The first pen colour is <i>自动对比色</i> — it auto-contrasts with the board colour.</li>
+    <li><b>Shapes and text stay armed</b> so you can place several in a row; press <kbd>Esc</kbd> to stop.</li>
+    <li>The laser pointer (<kbd>K</kbd>) points without leaving marks — ideal for walking through a diagram.</li>
+  </ul>
+
+  <h3 id="s8-inter">8.7 Roll call, quiz &amp; poll<span class="zh">点名 · 互动中心</span></h3>
+
+  <h4>Random roll call 点名</h4>
+  <p>Click <span class="ui">点名</span> — the system picks a student fairly, never repeating anyone until the whole class has had a turn. You see a toast like <span class="toast">点名：张伟（7/26 · 新一轮）</span> (7 of 26 called this cycle; 新一轮 marks a fresh cycle), the projector takes over with the student's name for 8 seconds, and on the mark board the student is highlighted with the marking popover already open so you can record the outcome in one tap (§8.11).</p>
+
+  <h4>The Interaction Centre 互动中心</h4>
+  <figure class="fig">
+  <svg viewBox="0 0 960 380" role="img" aria-label="Interaction centre wireframe">
+    <rect width="960" height="380" fill="#eceeec"/>
+    <rect x="150" y="24" width="420" height="332" rx="14" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="174" y="56" font-size="15" font-weight="800" fill="#1c2a25" font-family="sans-serif">互动中心</text>
+    <rect x="174" y="72" width="180" height="52" rx="10" fill="#e6f1ec" stroke="#bcd8cd"/>
+    <text x="264" y="94" font-size="12" font-weight="700" fill="#0e5a44" text-anchor="middle" font-family="sans-serif">随堂测验</text>
+    <text x="264" y="112" font-size="9.5" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">有标准答案</text>
+    <rect x="366" y="72" width="180" height="52" rx="10" fill="#f6f5f1" stroke="#e4e1d8"/>
+    <text x="456" y="94" font-size="12" font-weight="700" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">快速应答</text>
+    <text x="456" y="112" font-size="9.5" fill="#7b877f" text-anchor="middle" font-family="sans-serif">无对错</text>
+    <rect x="174" y="140" width="372" height="36" rx="8" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="188" y="162" font-size="11" fill="#a9a294" font-family="sans-serif">输入题目…</text>
+    <g font-size="11" font-family="sans-serif">
+      <rect x="174" y="188" width="372" height="30" rx="8" fill="#ffffff" stroke="#d4d0c4"/>
+      <rect x="174" y="188" width="30" height="30" rx="8" fill="#166b52"/><text x="189" y="207" fill="#fff" text-anchor="middle" font-weight="700">A</text>
+      <text x="214" y="207" fill="#4a5a53">选项 A</text>
+      <rect x="174" y="226" width="372" height="30" rx="8" fill="#ffffff" stroke="#d4d0c4"/>
+      <rect x="174" y="226" width="30" height="30" rx="8" fill="#f2f1ec"/><text x="189" y="245" fill="#4a5a53" text-anchor="middle" font-weight="700">B</text>
+      <text x="214" y="245" fill="#4a5a53">选项 B</text>
+    </g>
+    <text x="174" y="278" font-size="10" fill="#7b877f" font-family="sans-serif">点击选项字母指定正确答案（已选 A） · 添加选项</text>
+    <rect x="174" y="296" width="372" height="40" rx="10" fill="#166b52"/>
+    <text x="360" y="321" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">出题上大屏</text>
+    <!-- live results -->
+    <rect x="606" y="24" width="330" height="332" rx="14" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="628" y="56" font-size="12" font-weight="700" fill="#1c2a25" font-family="sans-serif">进行中 · 实时结果（L3）</text>
+    <g font-size="10.5" font-family="sans-serif">
+      <text x="628" y="92" fill="#1c2a25">A. 能通过图灵测试</text>
+      <rect x="628" y="100" width="286" height="10" rx="5" fill="#efede7"/><rect x="628" y="100" width="180" height="10" rx="5" fill="#1f8a66"/>
+      <text x="914" y="93" fill="#7b877f" text-anchor="end">12 票 (46%)</text>
+      <text x="628" y="140" fill="#1c2a25">B. 只会背答案</text>
+      <rect x="628" y="148" width="286" height="10" rx="5" fill="#efede7"/><rect x="628" y="148" width="96" height="10" rx="5" fill="#8fc4b0"/>
+      <text x="914" y="141" fill="#7b877f" text-anchor="end">8 票 (31%)</text>
+      <text x="628" y="188" fill="#1c2a25">C. 不确定</text>
+      <rect x="628" y="196" width="286" height="10" rx="5" fill="#efede7"/><rect x="628" y="196" width="64" height="10" rx="5" fill="#cfe8dd"/>
+      <text x="914" y="189" fill="#7b877f" text-anchor="end">6 票 (23%)</text>
+    </g>
+    <text x="628" y="242" font-size="10" fill="#7b877f" font-family="sans-serif">已答 26 人 · 实时聚合中…</text>
+    <rect x="628" y="292" width="286" height="40" rx="10" fill="#fbeae7" stroke="#eec6bf"/>
+    <text x="771" y="317" font-size="12.5" font-weight="700" fill="#a03024" text-anchor="middle" font-family="sans-serif">结束并公布结果</text>
+  </svg>
+  <figcaption><b>Fig 8-2 · Interaction Centre.</b> Left: composing a quiz (随堂测验). Right: the live tally an <span class="tier l3">L3</span> class produces; close it with <span class="ui red">结束并公布结果</span> and the results stay on the big screen for 12 seconds.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><b class="st">Open 互动</b>Choose the mode: <span class="ui">随堂测验</span> (quiz — <i>有标准答案</i>, auto-marked) or <span class="ui">快速应答</span> (poll — <i>无对错</i>).</li>
+    <li><b class="st">Write the question</b>Fill <span class="ui">输入题目…</span> and 2–4 options (<span class="ui">添加选项</span> adds up to D; × removes). For a quiz, click the option's letter to set the correct answer — the hint confirms, e.g. <i>点击选项字母指定正确答案（已选 B）</i>.</li>
+    <li><b class="st">Launch</b>Click <span class="ui go">出题上大屏</span> → toast <span class="toast">题目已上大屏</span>. The projector shows the question with <i>请作答</i>.</li>
+    <li><b class="st">Collect answers (varies by tier)</b><span class="tier l3">L3</span> students answer on their devices; you watch live per-option bars and <i>已答 N 人 · 实时聚合中…</i>. <span class="tier l1">L1</span> the question is display-only on group machines — collect answers orally or on paper, then record with 点名 + the mark board (the panel explains this on-screen). <span class="tier l0">L0</span> the question is on the big screen only — use 点名 and the mark board to sample and record.</li>
+    <li><b class="st">Close and reveal</b>Click <span class="ui red">结束并公布结果</span> → <span class="toast">已结束，结果上大屏 12 秒</span>. Every screen shows the distribution, then returns to the lesson.</li>
+  </ol>
+  <p class="mut">Validation reminders: <i>请填写题目和至少两个选项</i> · <i>测验需要指定正确答案</i>. While an interaction is live the centre won't close by clicking outside — end it first.</p>
+
+  <h3 id="s8-task">8.8 Tasks<span class="zh">任务下发</span> <span class="tier l1">L1</span> <span class="tier l3">L3</span></h3>
+  <ol class="steps">
+    <li><b class="st">Open 任务</b>The <span class="ui">下发任务</span> dialog appears. Give the task a title (placeholder: <i>任务标题（如：完成分类小练习）</i>) — the current lesson card is attached as its content automatically.</li>
+    <li><b class="st">Pick the target</b><span class="ui">全班</span> whole class · <span class="ui">按组</span> by group (chips list your groups; if none: <i>暂无小组——先在「小组」tab 建组</i>) · <span class="ui">指定学生</span> specific students (<span class="tier l3">L3</span> only — group machines have no individual identity on L1).</li>
+    <li><b class="st">Send</b>Click <span class="ui go">下发任务</span> → <span class="toast">任务已下发</span>.</li>
+    <li><b class="st">Track in the progress dock</b>A card pinned above the toolbox shows <span class="ui">进行中任务 · N</span> with a live count (e.g. 12/26) and progress bar per task. <span class="ui">催交</span> nudges everyone who hasn't submitted (<span class="toast">已催交</span>); <span class="ui">收卷</span> closes the task (<span class="toast">已收卷</span>).</li>
+  </ol>
+
+  <h3 id="s8-msg">8.9 Messages<span class="zh">课堂消息</span> <span class="tier l1">L1</span> <span class="tier l3">L3</span></h3>
+  <p>Click <span class="ui">消息</span> in the header to slide out the <span class="ui">课堂消息</span> drawer. It covers only the right panel — your courseware stays visible. The drawer also opens by itself when you start a chat from the roster or a group card.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 960 400" role="img" aria-label="Message drawer wireframe">
+    <rect width="960" height="400" fill="#eceeec"/>
+    <!-- list -->
+    <rect x="120" y="20" width="340" height="360" rx="12" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="140" y="50" font-size="13.5" font-weight="800" fill="#1c2a25" font-family="sans-serif">课堂消息</text>
+    <rect x="290" y="34" width="120" height="22" rx="11" fill="#f6f5f1" stroke="#e4e1d8"/>
+    <text x="350" y="49" font-size="9.5" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">全部 | 学生 | 小组</text>
+    <rect x="420" y="34" width="22" height="22" rx="11" fill="#f2f1ec"/><text x="431" y="50" font-size="12" fill="#4a5a53" text-anchor="middle">+</text>
+    <text x="140" y="84" font-size="10" font-weight="700" fill="#8a5a00" font-family="sans-serif">需要回应</text>
+    <rect x="136" y="94" width="308" height="52" rx="9" fill="#fdf9ef" stroke="#eed9a8"/>
+    <text x="152" y="115" font-size="11" font-weight="700" fill="#1c2a25" font-family="sans-serif">李娜</text>
+    <text x="152" y="132" font-size="9.5" fill="#7b877f" font-family="sans-serif">申请展示（画板）</text>
+    <rect x="330" y="106" width="50" height="24" rx="7" fill="#166b52"/><text x="355" y="122" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">同意</text>
+    <rect x="386" y="106" width="50" height="24" rx="7" fill="#ffffff" stroke="#d4d0c4"/><text x="411" y="122" font-size="10" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">婉拒</text>
+    <rect x="136" y="154" width="308" height="46" rx="9" fill="#fdf9ef" stroke="#eed9a8"/>
+    <text x="152" y="173" font-size="11" font-weight="700" fill="#1c2a25" font-family="sans-serif">第3组</text>
+    <rect x="196" y="161" width="36" height="16" rx="8" fill="#fbeae7"/><text x="214" y="173" font-size="9" font-weight="700" fill="#a03024" text-anchor="middle" font-family="sans-serif">求助</text>
+    <text x="152" y="191" font-size="9.5" fill="#7b877f" font-family="sans-serif">小组求助 · 刚刚</text>
+    <text x="140" y="228" font-size="10" font-weight="700" fill="#7b877f" font-family="sans-serif">最近会话</text>
+    <g font-family="sans-serif">
+      <circle cx="156" cy="256" r="14" fill="#e6f1ec"/><text x="156" y="261" font-size="10" fill="#0e5a44" text-anchor="middle">张</text>
+      <circle cx="167" cy="247" r="4" fill="#c0392b"/>
+      <text x="182" y="252" font-size="11" font-weight="650" fill="#1c2a25">张伟</text>
+      <text x="182" y="268" font-size="9.5" fill="#7b877f">老师我这题不太懂… · 2 分钟前</text>
+      <circle cx="156" cy="298" r="14" fill="#e8f0f7"/><text x="156" y="303" font-size="10" fill="#1d4f7a" text-anchor="middle">组1</text>
+      <text x="182" y="294" font-size="11" font-weight="650" fill="#1c2a25">第1组</text>
+      <text x="182" y="310" font-size="9.5" fill="#7b877f">方向对了，继续 · 5 分钟前</text>
+    </g>
+    <!-- thread -->
+    <rect x="500" y="20" width="340" height="360" rx="12" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="520" y="48" font-size="12.5" font-weight="800" fill="#1c2a25" font-family="sans-serif">张伟</text>
+    <text x="560" y="48" font-size="9.5" fill="#7b877f" font-family="sans-serif">第3组 · 在线 · 刚提交作答</text>
+    <rect x="700" y="32" width="64" height="22" rx="7" fill="#f6f5f1" stroke="#d4d0c4"/><text x="732" y="47" font-size="9.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">请TA回答</text>
+    <rect x="770" y="32" width="56" height="22" rx="7" fill="#f6f5f1" stroke="#d4d0c4"/><text x="798" y="47" font-size="9.5" fill="#1c2a25" text-anchor="middle" font-family="sans-serif">看屏幕</text>
+    <text x="670" y="76" font-size="9" fill="#a9a294" text-anchor="middle" font-family="sans-serif">— 私聊仅你与张伟可见 —</text>
+    <rect x="520" y="88" width="190" height="30" rx="10" fill="#f2f1ec"/>
+    <text x="532" y="107" font-size="10.5" fill="#1c2a25" font-family="sans-serif">老师我这题不太懂…</text>
+    <rect x="620" y="128" width="200" height="30" rx="10" fill="#e6f1ec"/>
+    <text x="632" y="147" font-size="10.5" fill="#0e5a44" font-family="sans-serif">再想想，提示在课件里</text>
+    <text x="806" y="170" font-size="9" fill="#7b877f" text-anchor="end" font-family="sans-serif">明白了 ✓</text>
+    <g font-size="9.5" font-family="sans-serif">
+      <rect x="520" y="288" width="130" height="24" rx="12" fill="#f6f5f1" stroke="#e4e1d8"/><text x="585" y="304" fill="#4a5a53" text-anchor="middle">答得很好，就是这样</text>
+      <rect x="656" y="288" width="140" height="24" rx="12" fill="#f6f5f1" stroke="#e4e1d8"/><text x="726" y="304" fill="#4a5a53" text-anchor="middle">再想想，提示在课件里</text>
+    </g>
+    <rect x="520" y="326" width="240" height="32" rx="9" fill="#f6f5f1" stroke="#d4d0c4"/>
+    <text x="532" y="346" font-size="10" fill="#a9a294" font-family="sans-serif">回复张伟…（仅TA可见）</text>
+    <rect x="768" y="326" width="52" height="32" rx="9" fill="#166b52"/>
+    <text x="794" y="346" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">发送</text>
+  </svg>
+  <figcaption><b>Fig 8-3 · The message drawer.</b> Left: conversation list with the <span class="ui">需要回应</span> queue (share requests, group help) on top. Right: a private thread with quick actions, quick-reply chips and the composer.</figcaption>
+  </figure>
+
+  <ul class="plain">
+    <li><b>需要回应 comes first</b> — student <b>share requests</b> (<i>申请展示（画板/屏幕）</i>) with <span class="ui go">同意</span> / <span class="ui">婉拒</span>, and group <b>help flags</b> (<span class="ui red">求助</span>). Opening a help thread tells the group you've seen it; replying resolves the flag.</li>
+    <li><b>Filters &amp; new chats</b> — segments <span class="ui">全部</span> / <span class="ui">学生</span> / <span class="ui">小组</span>; the <span class="ui">+</span> button starts a conversation with any student or group. (On L1 there are no individual student chats.)</li>
+    <li><b>Quick actions</b> in a thread header — student: <span class="ui">请TA回答</span> (sends "…请你来回答这道题") and <span class="ui">看屏幕</span> (asks to view their screen, §8.12 — greyed out while 全屏跟随/broadcast is active, since student screens are taken over); group: <span class="ui">请这组回答</span>, <span class="ui">看组机屏</span>, <span class="ui">巡视本组</span>.</li>
+    <li><b>Quick replies</b> — one-tap chips such as <i>答得很好，就是这样</i> · <i>再想想，提示在课件里</i> · <i>下课后来找我聊聊</i> (groups: <i>方向对了，继续</i> · <i>把结论写到白板上</i> · <i>我过来看看</i>).</li>
+    <li><b>Composer</b> — <kbd>Enter</kbd> sends. Private chats can also send <b>images</b> (仅支持图片 — images only; no file transfer in chat). A sending bubble shows <i>发送中…</i> striped until the server confirms — if it never solidifies, the message didn't go through.</li>
+    <li><b>Student receipts</b> — students reply with controlled reactions under your bubble: <span class="ui">收到</span> · <span class="ui">明白了</span> · <span class="ui">还有疑问</span> (the last in warning colour). There is no emoji panel by design.</li>
+  </ul>
+
+  <h3 id="s8-roster">8.10 Roster, groups &amp; device controls<span class="zh">通讯录 · 小组 · 管控</span></h3>
+
+  <h4>通讯录 — the student roster <span class="tier l3">L3</span> <span class="mut">(read-only on L1)</span></h4>
+  <p>Search with <span class="ui">搜索学生…</span>. Each row shows the student (ringed in group colour, green dot = online, unread badge) and three <b>function keys</b>:</p>
+  <table class="tbl">
+    <tr><th>Key</th><th>Off → On</th><th>Effect on the student's device</th></tr>
+    <tr><td>🎙 mute</td><td><span class="ui">静音</span> → <span class="ui">取消静音</span></td><td>Mutes the student in class audio/chat contexts</td></tr>
+    <tr><td>✏️ board</td><td><span class="ui">开启黑板</span> → <span class="ui">关闭黑板</span></td><td>Opens their personal drawing board</td></tr>
+    <tr><td>💻 follow</td><td><span class="ui">锁定随屏</span> → <span class="ui">解除随屏</span></td><td>Locks their screen to follow yours</td></tr>
+  </table>
+  <p>The <span class="ui">全部学生</span> row applies a key to <b>every online student</b> at once (<i>全体静音 · 全部黑板 · 全部随屏</i>); if some fail you'll see <span class="toast">N 人操作失败</span>. The same whole-class toggles sit at the panel's foot as <span class="ui">全体静音</span>/<span class="ui">解除静音</span> and <span class="ui">全屏跟随</span>/<span class="ui">结束跟随</span>. Offline students' keys are disabled. Clicking a row opens their private chat.</p>
+  <p class="mut">There is deliberately no hand-raise queue and no praise/kick action here — attention flows through messages and marks instead; membership changes happen in Class Management.</p>
+
+  <h4>小组 — groups</h4>
+  <h4>Group discussions 小组讨论</h4>
+  <p>The top of the 小组 tab carries the <b>discussion bar</b>: pick a duration (<span class="ui">5 分钟</span> / <span class="ui">10 分钟</span> / <span class="ui">15 分钟</span> / <span class="ui">不限时</span>) and press <span class="ui go">开始讨论</span> — every group's devices enter their discussion room (shared board area, group chat, task card). While a discussion runs, the bar shows a countdown and <span class="ui red">结束讨论</span> pulls everyone back to the lesson. If the button is disabled it tells you why (<i>课堂会话未就绪</i> / <i>先建小组再开始讨论</i>). Discussions survive your page reload — the running state is restored automatically.</p>
+  <h4>Group cards</h4>
+  <p>Group cards show the colour dot, name, member count and member chips; click a card to open the group chat. <span class="tier l1">L1</span> cards carry the same three function keys, applied to the <b>group machine</b>. Footer buttons: <span class="ui">新建小组</span> and <span class="ui">解散小组</span>.</p>
+  <ol class="steps">
+    <li><b class="st">Create groups 创建小组</b>Pick a method — <span class="ui">随机分组</span> (打散平均分 randomised), <span class="ui">按座位</span> (邻座成组 by seating), or <span class="ui">沿用上次</span> (reuse last time) — and set <span class="ui">每组人数</span> (2–10). The dialog previews every group live (e.g. <i>26 人 → 自动分成 7 组（2 组 3 人）</i>); <b>drag names between columns to fine-tune</b> — what you see is exactly what is created. Confirm with <span class="ui go">创建 7 个小组</span>. Note at the foot: <i>创建后各组自动获得共享白板与组内聊天</i>.</li>
+    <li><b class="st">Disband 解散小组</b>Choose <span class="ui">全部小组</span> or specific groups, then <span class="ui red">解散全部小组</span> / <span class="ui red">解散 N 个小组</span>. Don't worry about losing work — <i>解散后组内白板与聊天记录会自动归档到本课时，随时可查，不会删除</i>.</li>
+  </ol>
+
+  <h4>AI支援 — AI assist <span class="badge soon">COMING SOON</span></h4>
+  <p>The tab previews one capability — <span class="ui">即时出题</span>, generating three questions from the current page — but its button is disabled (<span class="ui dis">生成并下发 · 即将上线</span>) until the AI backend ships. The footer states it honestly: <i>AI 能力未接入 · 学情建议暂不可用</i>.</p>
+
+  <h3 id="s8-mark">8.11 The mark board<span class="zh">标记板</span></h3>
+  <p>The <span class="ui">标记板</span> tab is your paper-free tally sheet — and in <span class="tier l0">L0</span> classrooms it is the main way class performance gets recorded. It shows the class as a seat grid (座位表); every mark you tap is saved to the lesson immediately and feeds Analytics.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 960 330" role="img" aria-label="Mark board wireframe">
+    <rect width="960" height="330" fill="#eceeec"/>
+    <rect x="240" y="18" width="300" height="294" rx="12" fill="#ffffff" stroke="#d4d0c4"/>
+    <text x="258" y="46" font-size="12" font-weight="700" fill="#1c2a25" font-family="sans-serif">座位表</text>
+    <rect x="380" y="30" width="52" height="22" rx="7" fill="#f6f5f1" stroke="#d4d0c4"/><text x="406" y="45" font-size="9.5" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">撤销</text>
+    <rect x="438" y="30" width="84" height="22" rx="7" fill="#f6f5f1" stroke="#d4d0c4"/><text x="480" y="45" font-size="9.5" fill="#4a5a53" text-anchor="middle" font-family="sans-serif">补记模式</text>
+    <g font-family="sans-serif">
+      <rect x="258" y="66" width="60" height="52" rx="8" fill="#e6f1ec" stroke="#1f8a66"/><text x="288" y="88" font-size="10" fill="#1c2a25" text-anchor="middle">张伟</text><text x="288" y="105" font-size="8.5" fill="#0e5a44" text-anchor="middle" font-family="monospace">✓2 ★1</text>
+      <rect x="326" y="66" width="60" height="52" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="356" y="88" font-size="10" fill="#1c2a25" text-anchor="middle">李娜</text><text x="356" y="105" font-size="8.5" fill="#8a5a00" text-anchor="middle" font-family="monospace">△1</text>
+      <rect x="394" y="66" width="60" height="52" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="424" y="88" font-size="10" fill="#1c2a25" text-anchor="middle">王芳</text>
+      <rect x="462" y="66" width="60" height="52" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="492" y="88" font-size="10" fill="#1c2a25" text-anchor="middle">陈杰</text><text x="492" y="105" font-size="8.5" fill="#a03024" text-anchor="middle" font-family="monospace">✗1</text>
+      <rect x="258" y="126" width="60" height="52" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="288" y="148" font-size="10" fill="#1c2a25" text-anchor="middle">刘洋</text>
+      <rect x="326" y="126" width="60" height="52" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="356" y="148" font-size="10" fill="#1c2a25" text-anchor="middle">赵敏</text>
+      <rect x="394" y="126" width="60" height="52" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="424" y="148" font-size="10" fill="#1c2a25" text-anchor="middle">孙浩</text>
+      <rect x="462" y="126" width="60" height="52" rx="8" fill="#f6f5f1" stroke="#e4e1d8"/><text x="492" y="148" font-size="10" fill="#1c2a25" text-anchor="middle">周雪</text>
+    </g>
+    <text x="258" y="300" font-size="8.5" fill="#a9a294" font-family="sans-serif">点座位选择标记（✓ △ ✗ ★），累计计数即点即落库…</text>
+    <!-- popover -->
+    <rect x="562" y="60" width="200" height="190" rx="12" fill="#ffffff" stroke="#bcd8cd" stroke-width="1.5"/>
+    <text x="582" y="88" font-size="11.5" font-weight="700" fill="#1c2a25" font-family="sans-serif">张伟 <tspan fill="#7b877f" font-size="9.5">· 第3组</tspan></text>
+    <g font-family="sans-serif" font-size="11" font-weight="700">
+      <rect x="582" y="100" width="76" height="44" rx="9" fill="#e6f1ec"/><text x="620" y="120" fill="#0e5a44" text-anchor="middle">✓ 答对</text><text x="620" y="136" font-size="9" fill="#0e5a44" text-anchor="middle">×2</text>
+      <rect x="666" y="100" width="76" height="44" rx="9" fill="#e8f0f7"/><text x="704" y="127" fill="#1d4f7a" text-anchor="middle">△ 部分</text>
+      <rect x="582" y="152" width="76" height="44" rx="9" fill="#fbeae7"/><text x="620" y="179" fill="#a03024" text-anchor="middle">✗ 答错</text>
+      <rect x="666" y="152" width="76" height="44" rx="9" fill="#fdf3dd"/><text x="704" y="172" fill="#8a5a00" text-anchor="middle">★ 精彩</text><text x="704" y="188" font-size="9" fill="#8a5a00" text-anchor="middle">×1</text>
+    </g>
+    <text x="582" y="226" font-size="9.5" fill="#a03024" font-family="sans-serif">清除该生最近一笔</text>
+    <line x1="540" y1="92" x2="562" y2="92" stroke="#bcd8cd" stroke-width="1.5"/>
+  </svg>
+  <figcaption><b>Fig 8-4 · Mark board.</b> Tap a seat → the four-mark popover opens: <b>✓ 答对</b> correct · <b>△ 部分</b> partial · <b>✗ 答错</b> wrong · <b>★ 精彩</b> outstanding. Counts accumulate under each seat.</figcaption>
+  </figure>
+
+  <ul class="plain">
+    <li><b>Marks accumulate</b> — tapping ✓ twice records two correct answers; the chips under the seat keep the running count. <span class="ui">撤销</span> undoes your latest mark; <span class="ui">清除该生最近一笔</span> removes one student's last mark.</li>
+    <li><b>Roll-call linkage</b> — after 点名, the picked student is highlighted, sorted to the top, and the popover opens by itself: call → listen → tap, in two seconds.</li>
+    <li><b>记上一页 previous-page attribution</b> — turned a page but still discussing the previous question? Toggle <span class="ui">记上一页</span> in the board bar and your next taps attribute to the <i>previous</i> card, keeping analytics honest. It resets automatically when you turn the page again, and is disabled on the first page.</li>
+    <li><b>补记模式 make-up mode</b> — toggle it after class to back-fill marks you didn't capture live; such marks are stored tagged as make-up entries.</li>
+  </ul>
+
+  <h3 id="s8-share">8.12 Casting, broadcasting &amp; student showcases<span class="zh">投屏 · 广播 · 学生共享</span></h3>
+
+  <h4>投屏 — cast to student devices <span class="tier l1">L1</span> <span class="tier l3">L3</span></h4>
+  <p><span class="ui">投屏</span> pushes your current content onto student screens. On a normal card students enter follow-plus-notes mode — <span class="toast">已开始投屏 — 学生端进入跟随+笔记</span>; on a video card the video itself is cast — <span class="toast">已开始视频投屏</span>. Click again (<span class="ui">投屏中</span>) to stop: <span class="toast">已结束投屏</span>.</p>
+
+  <h4>广播 — full-screen follow lock</h4>
+  <p>The panel-foot button <span class="ui">全屏跟随</span> broadcasts your screen and <b>locks student devices to it</b> (badge: <span class="ui red">广播中 · 学生端锁定</span>) — use it for demonstrations or when you need all eyes up front. <span class="ui">结束跟随</span> releases.</p>
+
+  <h4>Student showcases 学生共享</h4>
+  <ol class="steps">
+    <li><b class="st">A request arrives</b>The student asks to present (画板 board or 屏幕 screen). It appears in 消息 → <span class="ui">需要回应</span>; the header 消息 dot lights up. You can also invite via <span class="ui">看屏幕</span> in their chat.</li>
+    <li><b class="st">Preview privately</b>Click <span class="ui go">同意</span> — a preview card appears at the bottom-right of <b>your</b> screen only, headed <i>预览 · 仅你可见</i>. Nothing is public yet.</li>
+    <li><b class="st">Put it on the big screen</b>Click <span class="ui go">上大屏</span> — the student's board/screen fills the stage and the projector, with a red LIVE chip and caption (e.g. <i>李娜 · 画板共享中</i>). Or click <span class="ui">结束</span> to close the preview quietly.</li>
+    <li><b class="st">Take it back</b>The toolbox play slot has become <span class="ui red">收回共享</span>. Click it and confirm <span class="ui red">停止共享</span> (<i>停止后大屏回到课件，李娜 不再展示</i>) → <span class="toast">已收回共享 — 大屏回到课件</span>.</li>
+  </ol>
+  <p class="mut">If the video feed is slow to establish you'll see <i>正在建立画面连接…</i> and, if it stalls, a <span class="ui">重试连接</span> button — the screen never just goes black.</p>
+
+  <h3 id="s8-stagewin">8.13 The projection window<span class="zh">放映窗口</span></h3>
+  <p>The projection window is the class-facing display — deliberately clean: no controls, no roster, no chat, large type. It runs independently: it stays alive and re-syncs by itself even if you reload the console.</p>
+  <figure class="fig">
+  <svg viewBox="0 0 960 200" role="img" aria-label="Projection window scenes">
+    <rect width="960" height="200" fill="#eceeec"/>
+    <g font-family="sans-serif">
+      <rect x="20" y="26" width="215" height="130" rx="10" fill="#20302a"/>
+      <text x="127" y="80" font-size="13" font-weight="700" fill="#cfe8dd" text-anchor="middle">昕培探未</text>
+      <text x="127" y="104" font-size="16" fill="#ffffff" text-anchor="middle" font-family="monospace">10:24</text>
+      <text x="127" y="176" font-size="10.5" fill="#4a5a53" text-anchor="middle">Idle · 待机</text>
+      <rect x="255" y="26" width="215" height="130" rx="10" fill="#20302a"/>
+      <text x="362" y="86" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">上课准备中 · 请就座</text>
+      <text x="362" y="176" font-size="10.5" fill="#4a5a53" text-anchor="middle">候课 waiting</text>
+      <rect x="490" y="26" width="215" height="130" rx="10" fill="#122b22"/>
+      <rect x="490" y="26" width="140" height="4" rx="2" fill="#1f8a66"/>
+      <text x="597" y="92" font-size="12" fill="#eaf5f0" text-anchor="middle">课件内容 · 4 / 12</text>
+      <text x="597" y="176" font-size="10.5" fill="#4a5a53" text-anchor="middle">上课 lesson</text>
+      <rect x="725" y="26" width="215" height="130" rx="10" fill="#20302a"/>
+      <text x="832" y="80" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">课间休息</text>
+      <text x="832" y="106" font-size="15" fill="#cfe8dd" text-anchor="middle" font-family="monospace">10:45</text>
+      <text x="832" y="176" font-size="10.5" fill="#4a5a53" text-anchor="middle">课间 break</text>
+    </g>
+  </svg>
+  <figcaption><b>Fig 8-5 · Projection scenes</b>, driven by the header scene switch: idle, 候课 waiting, 上课 lesson (with progress bar and page counter), 课间 break. It also takes over for roll-call names, live questions and results, student showcases and your blackboard mirror.</figcaption>
+  </figure>
+  <p class="mut">If the projector shows <i>等待教师开始授课…</i>, switch the scene to <span class="ui">上课</span>; <i>本课课件尚未转换 — 请在备课时运行课件优化</i> means the deck wasn't converted during prep.</p>
+
+  <h3 id="s8-end">8.14 Ending class<span class="zh">结束授课</span></h3>
+  <ol class="steps">
+    <li><b class="st">Click 结束授课</b>Top-right, red. The dialog asks <i>确定要结束当前课程吗？结束后将自动跳转至学情分析页面。</i></li>
+    <li><b class="st">Confirm 确认结束</b>Toast <span class="toast">课程已结束</span>. The server closes the session: student credentials and the class code are invalidated, any live share/cast/broadcast is recalled, and every client is notified.</li>
+    <li><b class="st">Review</b>You land on 学情分析 (Chapter 9) automatically.</li>
+  </ol>
+  <div class="box note"><span class="bt">There is no back arrow — by design</span><p><span class="ui red">结束授课</span> is the console's only exit, so a class can't be abandoned half-open. If you closed the tab by accident, just re-enter from 现在上课 — the running session is reused, and the projection window will have kept the class covered meanwhile.</p></div>
+</section>
+
+<!-- ================= CH 9 ================= -->
+<section id="ch9">
+  <h2><span class="no">CHAPTER 9</span>Learning Analytics<span class="zh">学情分析 — 一眼看出「谁需要我关注」</span></h2>
+
+  <p>Analytics opens automatically after every class (and any time from the sidebar). Its promise is in the subtitle: <i>了解教学效果，发现薄弱环节——一眼看出「谁需要我关注」</i> — see at a glance who needs your attention.</p>
+
+  <figure class="fig">
+  <svg viewBox="0 0 960 330" role="img" aria-label="Analytics page wireframe">
+    <rect width="960" height="330" fill="#f2f1ec"/>
+    <rect x="20" y="16" width="920" height="64" rx="12" fill="#ffffff" stroke="#eec6bf"/>
+    <text x="40" y="42" font-size="12" font-weight="800" fill="#a03024" font-family="sans-serif">需要你关注 · 3</text>
+    <rect x="40" y="52" width="6" height="18" rx="3" fill="#c0392b"/>
+    <text x="56" y="66" font-size="10.5" fill="#1c2a25" font-family="sans-serif">七(2)班 ·「图灵测试」正确率骤降 → 💡 建议下节课回顾</text>
+    <rect x="700" y="44" width="80" height="26" rx="7" fill="#166b52"/><text x="740" y="61" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">安排复习</text>
+    <rect x="790" y="44" width="30" height="26" rx="7" fill="#f6f5f1" stroke="#d4d0c4"/><text x="805" y="62" font-size="11" fill="#7b877f" text-anchor="middle">✕</text>
+    <g font-family="sans-serif">
+      <rect x="20" y="94" width="222" height="52" rx="10" fill="#ffffff" stroke="#e4e1d8"/>
+      <text x="38" y="116" font-size="9.5" fill="#7b877f">平均分</text><text x="38" y="136" font-size="15" font-weight="800" fill="#1c2a25">78.5 <tspan font-size="9.5" fill="#1f8a66">+2.3</tspan></text>
+      <rect x="252" y="94" width="222" height="52" rx="10" fill="#ffffff" stroke="#e4e1d8"/>
+      <text x="270" y="116" font-size="9.5" fill="#7b877f">参与率</text><text x="270" y="136" font-size="15" font-weight="800" fill="#1c2a25">92% <tspan font-size="9.5" fill="#7b877f">持平</tspan></text>
+      <rect x="484" y="94" width="222" height="52" rx="10" fill="#ffffff" stroke="#e4e1d8"/>
+      <text x="502" y="116" font-size="9.5" fill="#7b877f">及格率</text><text x="502" y="136" font-size="15" font-weight="800" fill="#1c2a25">86%</text>
+      <rect x="716" y="94" width="224" height="52" rx="10" fill="#ffffff" stroke="#e4e1d8"/>
+      <text x="734" y="116" font-size="9.5" fill="#7b877f">优秀率</text><text x="734" y="136" font-size="15" font-weight="800" fill="#1c2a25">31%</text>
+    </g>
+    <!-- three columns -->
+    <rect x="20" y="160" width="260" height="150" rx="12" fill="#ffffff" stroke="#e4e1d8"/>
+    <text x="38" y="186" font-size="11.5" font-weight="700" fill="#1c2a25" font-family="sans-serif">成绩分布</text>
+    <g fill="#1f8a66">
+      <rect x="44" y="266" width="28" height="24" rx="3" fill="#eec6bf"/>
+      <rect x="86" y="250" width="28" height="40" rx="3" fill="#eed9a8"/>
+      <rect x="128" y="232" width="28" height="58" rx="3"/>
+      <rect x="170" y="216" width="28" height="74" rx="3"/>
+      <rect x="212" y="238" width="28" height="52" rx="3" fill="#8fc4b0"/>
+    </g>
+    <g font-size="8" fill="#7b877f" font-family="monospace" text-anchor="middle">
+      <text x="58" y="302">&lt;60</text><text x="100" y="302">60-69</text><text x="142" y="302">70-79</text><text x="184" y="302">80-89</text><text x="226" y="302">90+</text>
+    </g>
+    <rect x="292" y="160" width="380" height="150" rx="12" fill="#ffffff" stroke="#e4e1d8"/>
+    <text x="310" y="186" font-size="11.5" font-weight="700" fill="#1c2a25" font-family="sans-serif">知识点掌握度</text>
+    <g font-size="9" font-family="sans-serif">
+      <text x="310" y="214" fill="#4a5a53">图灵测试</text>
+      <rect x="420" y="202" width="44" height="16" rx="8" fill="#e6f1ec"/><text x="442" y="214" fill="#0e5a44" text-anchor="middle">82%</text>
+      <rect x="472" y="202" width="44" height="16" rx="8" fill="#fdf3dd"/><text x="494" y="214" fill="#8a5a00" text-anchor="middle">64%</text>
+      <rect x="524" y="202" width="44" height="16" rx="8" fill="#fbeae7"/><text x="546" y="214" fill="#a03024" text-anchor="middle">48%</text>
+      <text x="310" y="244" fill="#4a5a53">机器学习</text>
+      <rect x="420" y="232" width="44" height="16" rx="8" fill="#e6f1ec"/><text x="442" y="244" fill="#0e5a44" text-anchor="middle">88%</text>
+      <rect x="472" y="232" width="44" height="16" rx="8" fill="#e6f1ec"/><text x="494" y="244" fill="#0e5a44" text-anchor="middle">79%</text>
+      <rect x="524" y="232" width="44" height="16" rx="8" fill="#f6f5f1"/><text x="546" y="244" fill="#a9a294" text-anchor="middle">—</text>
+      <text x="310" y="274" fill="#4a5a53">神经网络</text>
+      <rect x="420" y="262" width="44" height="16" rx="8" fill="#fdf3dd"/><text x="442" y="274" fill="#8a5a00" text-anchor="middle">61%</text>
+    </g>
+    <rect x="684" y="160" width="256" height="150" rx="12" fill="#ffffff" stroke="#e4e1d8"/>
+    <text x="702" y="186" font-size="11.5" font-weight="700" fill="#1c2a25" font-family="sans-serif">学生列表 <tspan font-size="9" fill="#7b877f">26人 · 分数↓</tspan></text>
+    <g font-family="sans-serif" font-size="10">
+      <circle cx="716" cy="212" r="12" fill="#e6f1ec"/><text x="716" y="216" fill="#0e5a44" text-anchor="middle" font-size="9">95</text>
+      <text x="736" y="216" fill="#1c2a25">王芳</text>
+      <circle cx="716" cy="244" r="12" fill="#fdf3dd"/><text x="716" y="248" fill="#8a5a00" text-anchor="middle" font-size="9">72</text>
+      <text x="736" y="248" fill="#1c2a25">张伟</text>
+      <circle cx="716" cy="276" r="12" fill="#fbeae7"/><text x="716" y="280" fill="#a03024" text-anchor="middle" font-size="9">54</text>
+      <text x="736" y="280" fill="#1c2a25">陈杰</text>
+      <rect x="768" y="268" width="30" height="15" rx="4" fill="#fbeae7"/><text x="783" y="279" fill="#a03024" text-anchor="middle" font-size="8.5">下降</text>
+    </g>
+  </svg>
+  <figcaption><b>Fig 9-1 · Analytics.</b> Top to bottom: the 需要你关注 triage strip, the KPI row (平均分 · 参与率 · 及格率 · 优秀率, with period-over-period change), and the three linked panels — 成绩分布, 知识点掌握度, 学生列表.</figcaption>
+  </figure>
+
+  <h3>9.1 Working the page</h3>
+  <ul class="plain">
+    <li><b>Start at 需要你关注</b> — each alert names a class or student, explains the finding, and offers an action: <span class="ui go">查看学生</span> (opens their profile), <span class="ui go">查看知识点</span> (jumps to the matrix), or <span class="ui go">安排复习</span> (takes you to the Library to prepare a review). The × dismisses an alert <b>for this visit only</b> — alerts return on reload until resolved by new data.</li>
+    <li><b>Filter</b> — dropdowns <span class="ui">全部班级</span> and <span class="ui">全部课程</span> scope everything below.</li>
+    <li><b>Drill down</b> — click a bar in 成绩分布 to filter the student list to that score band; click a knowledge-point name for its per-question breakdown (with option distributions marking <i>(正确答案)</i> and <i>(最常错选)</i>, plus a 教学建议 teaching suggestion). Click again to clear; a <span class="ui">已选筛选 · 点击清除</span> chip also appears.</li>
+    <li><b>Student profile</b> — click a student for their 能力画像 radar (概念理解 / 应用能力 / 计算能力), 分数趋势 score trend, and 错因分布 error causes (概念混淆, 计算错误, 审题不清…). Students whose recent scores dropped noticeably carry a red <span class="ui red">下降</span> tag in the list. <span class="tier l1">L1</span> classes also get a 课堂参与（组机记录） block showing group-machine attendance and confirmed answers.</li>
+  </ul>
+  <h3 id="s9-loadfail">9.2 When the data can't be loaded</h3>
+  <p>Analytics never fakes an empty result. Since the batch-1 update the page tells you which of three situations you are looking at:</p>
+  <table class="tbl">
+    <tr><th style="width:34%">What you see</th><th>What it means &amp; what to do</th></tr>
+    <tr><td>Charts filled in, some cells read <b>—</b></td><td><b>Real data.</b> That lesson simply has no figure for that cell yet.</td></tr>
+    <tr><td>Whole page replaced by <span class="ui">学情数据加载失败</span> · <i>接口暂时不可达，页面未显示任何数据</i></td><td><b>Every</b> data source failed — nothing on this page is real. Check the network, then click <span class="ui">重试</span> (it reads <span class="ui">重试中…</span> while working).</td></tr>
+    <tr><td>Banner at the top: <span class="ui">部分学情数据加载失败</span> · <i>下方图表可能不完整</i></td><td><b>Some</b> sources failed. What is drawn below is real but incomplete — don't read "0 alerts" as "no problems". <span class="ui">重试</span> reloads all of them.</td></tr>
+  </table>
+  <div class="box tip"><span class="bt">Why this matters</span><p>Before this change a failed request quietly rendered as zeroes, no alerts and an empty student list — indistinguishable from a class that genuinely has no data yet. If you are about to make a teaching decision from this page, make sure neither red state is showing.</p></div>
+
+  <div class="box note"><span class="bt">Current limits</span><p>No report export/print and no custom date range yet. Where a cell shows <b>—</b> there simply isn't data for that lesson yet (see <a href="#s9-loadfail">§9.2</a> for how that differs from a load failure).</p></div>
+</section>
+
+<!-- ================= CH 10 ================= -->
+<section id="ch10">
+  <h2><span class="no">CHAPTER 10</span>PBL projects<span class="zh">项目学习 <span class="badge demo">DEMO DATA</span></span></h2>
+
+  <p>The PBL page hosts project-based learning: <i>课堂布置 PBL 项目，学生课后继续完成，作品分享给家长。</i> Browse the project library (e.g. 训练你的垃圾分类器, 会认表情的小助手, 校园声音图鉴, 手势猜拳机器人), each card showing difficulty stars, duration (约 90 分钟) and assignment status; then:</p>
+  <ol class="steps">
+    <li><b class="st">布置给班级</b>Pick the class (your real class list) — <span class="ui">下一步</span> stays greyed out until one is ticked. If the list can't be fetched you get <span class="ui">班级列表加载失败</span> with <span class="ui">重试</span>, never a blank panel that looks like "you have no classes"; a genuinely empty list reads <i>暂无可布置的班级。</i>…</li>
+    <li><b class="st">截止时间</b>…choose a deadline chip — <span class="ui">三天</span> / <span class="ui">一周</span> / <span class="ui">两周</span> / <span class="ui">不限</span> — …</li>
+    <li><b class="st">生成项目码</b>…and get a project code + QR to put on the big screen (<i>投到大屏，让全班扫码进入项目</i>), with <span class="ui">复制链接</span> for the student link.</li>
+  </ol>
+  <p>The assignment detail view offers 班级进度表 (per-student stage/status), 漏斗 (the assignment→submission→family-view funnel) and 作品墙 (the work wall, where you <span class="ui go">放行上墙</span> approve student work for the class to see — <i>学生提交后默认待放行</i>).</p>
+  <div class="box stop"><span class="bt">Currently disabled by default</span><p>Since the v0.1 batch-1 update, PBL is <b>hidden platform-wide</b> (it does not appear in the sidebar, and its address shows <i>该功能未开通</i>) until its backend ships — precisely because the preview ran on sample data that could be mistaken for a live feature. Schools piloting PBL can have it enabled by the platform administrator; this chapter documents the intended flow for when it returns.</p></div>
+</section>
+
+<!-- ================= CH 11 ================= -->
+<section id="ch11">
+  <h2><span class="no">CHAPTER 11</span>Settings<span class="zh">设置 — profile, security, help &amp; feedback</span></h2>
+
+  <p>Open Settings from the sidebar avatar menu → <span class="ui">设置</span>. It's a dialog with three sections; a direct link (<code>/settings</code>) shows the same content as a full page.</p>
+
+  <h3>11.1 个人信息 — profile</h3>
+  <p>A summary card (name, subject · school, 负责班级 your classes) sits above the editable fields: <span class="ui">姓名</span>, <span class="ui">学科</span> (subject dropdown), <span class="ui">联系电话</span>, <span class="ui">邮箱</span>. Save with <span class="ui go">保存修改</span> → a green <span class="ui">已保存</span> confirms.</p>
+  <div class="box tip"><span class="bt">Keep 姓名 accurate</span><p>Your display name is also how the schedule recognises "我的课" (§6) — set it to the same name used in scheduling records.</p></div>
+
+  <h3>11.2 账号与安全 — account &amp; security</h3>
+  <ul class="plain">
+    <li><span class="ui">登录状态</span> — read-only info: current account, last login time and device.</li>
+    <li><span class="ui">密码</span> — shows last change date. Self-service change is <span class="badge soon">COMING SOON</span> (<span class="ui dis">修改密码 · 即将上线</span>); ask your admin meanwhile.</li>
+    <li><span class="ui">语言</span> — stores your preference (简体中文 / English). Note the interface itself currently remains Chinese; the preference is saved for future localisation.</li>
+    <li><span class="ui">退出登录</span> — <b>don't use this one</b>; sign out from the sidebar avatar menu instead (§2.3).</li>
+  </ul>
+
+  <h3>11.3 帮助与关于 — help &amp; about</h3>
+  <ul class="plain">
+    <li><span class="ui">常见问题</span> — a short built-in FAQ accordion.</li>
+    <li><span class="ui">问题反馈</span> — a working feedback form: pick a type (<span class="ui">功能建议</span> / <span class="ui">问题报告</span> / <span class="ui">使用疑问</span> / <span class="ui">其他</span>), describe the issue, optionally leave contact info, and <span class="ui go">提交反馈</span> → <span class="toast">反馈已提交，感谢您的意见！</span> This is the fastest channel to the product team — use it whenever this manual and the app disagree.</li>
+    <li><span class="ui">关于</span> — version info (教师端 0.1.0).</li>
+  </ul>
+  <p class="mut">Since the v0.1 batch-2 update the 使用帮助 links are real: <span class="ui">教师使用手册</span> opens a built-in copy of this manual in a new tab (<code>/help/teacher-manual.html</code> — ships with the app, works offline and on the school LAN); <span class="ui dis">功能演示视频 · 即将上线</span> is a labelled <span class="badge soon">COMING SOON</span> placeholder. The built-in FAQ has also been rewritten to match the current UI — course binding is done in 班级管理 → <span class="ui">课程绑定</span> (§5.3), and prep markers drive progress display and the entry hint only (<i>备课状态不影响排课</i>, §5.4).</p>
+</section>
+
+<!-- ================= CH 12 ================= -->
+<section id="ch12">
+  <h2><span class="no">CHAPTER 12</span>Features by device tier<span class="zh">设备等级功能对照表</span></h2>
+  <p>The console adapts to the class's tier (§1.2, set in §5.1). ✓ available · — hidden by design.</p>
+  <table class="tbl">
+    <tr><th>Feature</th><th class="c"><span class="tier l0">L0</span> 纸笔</th><th class="c"><span class="tier l1">L1</span> 小组</th><th class="c"><span class="tier l3">L3</span> 终端</th></tr>
+    <tr><td>Lesson flow, stage, slides &amp; interactive courseware, blackboard, timer, roll call 点名, recording</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+    <tr><td>Quiz / poll 互动中心</td><td class="c pa">display-only<br><span class="mut">answer via 点名+标记板</span></td><td class="c pa">shown on group machines<br><span class="mut">collect orally / on paper</span></td><td class="c ok">✓ live digital answers</td></tr>
+    <tr><td>Mark board 标记板</td><td class="c ok">✓ primary channel</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+    <tr><td>课堂码 / PIN码 join helpers</td><td class="c">—</td><td class="c ok">✓ 课堂码+选组<br><span class="mut">no personal PIN</span></td><td class="c ok">✓ 课堂码+选名+PIN</td></tr>
+    <tr><td>消息 messages drawer</td><td class="c">—</td><td class="c ok">✓ groups only</td><td class="c ok">✓ students + groups</td></tr>
+    <tr><td>通讯录 roster tab</td><td class="c">—</td><td class="c pa">view-only list</td><td class="c ok">✓ with per-student keys</td></tr>
+    <tr><td>Per-student mute / board / follow keys</td><td class="c">—</td><td class="c">—<br><span class="mut">group-level keys on group cards</span></td><td class="c ok">✓ + bulk 全部学生</td></tr>
+    <tr><td>小组 groups (create / disband / group chat)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+    <tr><td>任务 tasks</td><td class="c">—<br><span class="mut">slot shows <span class="ui dis">答案揭示</span></span></td><td class="c pa">✓ 全班 / 按组</td><td class="c ok">✓ 全班 / 按组 / 指定学生</td></tr>
+    <tr><td>投屏 cast · 广播 follow-lock · student showcases</td><td class="c">—</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+    <tr><td>AI支援 tab</td><td class="c pa" colspan="3">visible on all tiers — capabilities <span class="badge soon">COMING SOON</span></td></tr>
+  </table>
+</section>
+
+<!-- ================= CH 13 ================= -->
+<section id="ch13">
+  <h2><span class="no">CHAPTER 13</span>Keyboard shortcuts<span class="zh">快捷键</span></h2>
+  <table class="tbl">
+    <tr><th>Where</th><th>Keys</th><th>Action</th></tr>
+    <tr><td>Class entry</td><td><kbd>Esc</kbd></td><td>Back (course step → class step → workbench)</td></tr>
+    <tr><td>Console · slides</td><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous / next slide page</td></tr>
+    <tr><td>Console · messages / timer</td><td><kbd>Enter</kbd></td><td>Send message · apply custom minutes</td></tr>
+    <tr><td rowspan="4">Blackboard</td><td><kbd>P</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>K</kbd></td><td>Pen · eraser · text · laser pointer</td></tr>
+    <tr><td><kbd>V</kbd> <kbd>H</kbd></td><td>Select · pan canvas</td></tr>
+    <tr><td><kbd>R</kbd> <kbd>D</kbd> <kbd>O</kbd> <kbd>A</kbd> <kbd>L</kbd></td><td>Rectangle · diamond · ellipse · arrow · line</td></tr>
+    <tr><td><kbd>Cmd/Ctrl+Z</kbd> · <kbd>Shift+Cmd/Ctrl+Z</kbd> · <kbd>Esc</kbd></td><td>Undo · redo · exit continuous shape/text mode</td></tr>
+    <tr><td>Full-screen preview</td><td><kbd>Esc</kbd></td><td>Exit 试播</td></tr>
+  </table>
+</section>
+
+<!-- ================= CH 14 ================= -->
+<section id="ch14">
+  <h2><span class="no">CHAPTER 14</span>Troubleshooting &amp; FAQ<span class="zh">常见问题排查</span></h2>
+  <table class="tbl">
+    <tr><th style="width:44%">Symptom</th><th>What to do</th></tr>
+    <tr><td>The 登录 button is greyed out</td><td>Both fields must be filled. After errors, mind the remaining-attempts hint — 5 failures = 10-minute lock.</td></tr>
+    <tr><td>Print window never appears (PIN strips, materials)</td><td>Your browser blocked the pop-up — you'll see <span class="toast">浏览器拦截了打印窗口</span>. Allow pop-ups for the app's address and retry.</td></tr>
+    <tr><td>Step-2 of class entry shows no courses</td><td>The class has no bound courses. Go to 班级管理 → <span class="ui">课程绑定</span> and tick the course (§5.3).</td></tr>
+    <tr><td><i>找不到这个班级 / 找不到这门课程</i></td><td>Stale link or last term's bookmark. Click <span class="ui">回课堂入口重新选择</span> and enter normally.</td></tr>
+    <tr><td>Projector shows <i>等待教师开始授课…</i></td><td>Set the header scene to <span class="ui">上课</span>; make sure the projection window is open (<span class="ui">放映</span>).</td></tr>
+    <tr><td>Projector says <i>本课课件尚未转换</i></td><td>The deck wasn't converted. After class, open the lesson in 资源库 and run the material conversion; slides download links still work meanwhile.</td></tr>
+    <tr><td>Interactive card stuck on <i>互动课件加载中…</i> → <i>课件加载失败</i></td><td>Click <span class="ui">重试</span> — usually a network hiccup or missing resource. Fall back to 讲义 via the material switcher if it persists.</td></tr>
+    <tr><td>学情分析 shows zeroes, no alerts and an empty student list</td><td>Check for a red state first: a full-page <span class="ui">学情数据加载失败</span> or the top banner <span class="ui">部分学情数据加载失败</span> means the figures are missing, not zero — click <span class="ui">重试</span> (<a href="#s9-loadfail">§9.2</a>). No red state = the data really is that.</td></tr>
+    <tr><td>添加学生 dialog lists nobody</td><td><span class="ui">校册加载失败</span> = the school register couldn't be read, click <span class="ui">重试</span>. <i>没有匹配的学生。</i> = your search matched nobody — clear the search box (§5.2).</td></tr>
+    <tr><td>You're bounced to the login screen mid-day</td><td>Sessions last 12 hours and do not extend while you work; sign in again (§2). A brief network drop does <b>not</b> sign you out — if pages fail to load but you stay logged in, it's the network.</td></tr>
+    <tr><td>Console buttons look different from a colleague's</td><td>Different class tier — check the badge in the header and the matrix in Chapter 12.</td></tr>
+    <tr><td>消息 / 通讯录 / 任务 / 投屏 missing entirely</td><td>You're teaching an <span class="tier l0">L0</span> class — those features need student devices (Chapter 12).</td></tr>
+    <tr><td>PBL missing from the sidebar</td><td>By design — PBL is off by default until its backend ships. Pilot schools can ask the platform administrator to enable it.</td></tr>
+    <tr><td>A student's share request disappeared or won't accept</td><td>Another share is already active — recall it first (<span class="ui red">收回共享</span>), then accept the new one.</td></tr>
+    <tr><td>Student video shows <i>正在建立画面连接…</i> for a long time</td><td>The student hasn't finished picking what to share, or the connection is blocked; use <span class="ui">重试连接</span>, or end the share and try again.</td></tr>
+    <tr><td>Student can't join: PIN rejected</td><td>5 wrong PINs = 10-minute lock. Reset their PIN from 班级管理 → <span class="ui">PIN 条</span> (or the console's PIN码 page) — the new PIN shows once.</td></tr>
+    <tr><td>Chat message stuck at <i>发送中…</i></td><td>It hasn't reached the server — check the network and resend.</td></tr>
+    <tr><td>I reloaded the console mid-class</td><td>Re-enter from 现在上课; the session resumes (the elapsed clock restarts from zero — cosmetic only). The projection window re-syncs by itself.</td></tr>
+    <tr><td>Quiz can't launch</td><td>Fill the question + ≥2 options; quizzes also need a correct answer (<i>测验需要指定正确答案</i>). If it says <i>课堂会话未就绪</i>, wait a moment after entering class and try again.</td></tr>
+    <tr><td>Mic recording fails</td><td><span class="toast">麦克风授权失败</span> — grant microphone permission in the browser's site settings.</td></tr>
+    <tr><td>An analytics alert I dismissed came back</td><td>Dismissals last for the visit only in this release; act on the alert (e.g. 安排复习) to clear it through data.</td></tr>
+  </table>
+</section>
+
+<!-- ================= CH 15 ================= -->
+<section id="ch15">
+  <h2><span class="no">CHAPTER 15</span>Known limitations in v0.1<span class="zh">当前版本已知边界</span></h2>
+  <p>For trainers and pilots — the honest list of edges in this release, so nobody wastes time hunting "missing" features:</p>
+  <ul class="plain">
+    <li><b>Disabled by design</b> <span class="badge soon">COMING SOON</span> — 新建课程 / 编辑课程 (course editor), 新建班级, 修改密码 self-service, 答案揭示 (L0), all AI features (即时出题, AI 整理板书).</li>
+    <li><b>Gated off</b> <span class="badge soon">GATED</span> — the PBL module is hidden by default until its backend ships (Ch 10); its preview data is no longer reachable in normal use.</li>
+    <li><b>Local-only behaviours</b> — audio recordings download to your computer (not uploaded); the countdown timer is teacher-side only (not projected); the header's elapsed clock restarts on reload.</li>
+    <li><b>Page quirks</b> — the sidebar's 课堂 item never highlights; roster 状态 always reads 在读; the school-timetable subtitle names a fixed teaching group.</li>
+    <li><b>Fixed in the v0.1 batch-1 update</b> — sessions now expire after 12 hours (previously permanent tokens); Settings-page logout now truly signs out; schedule deletion has a two-step confirm; the cosmetic week arrows are gone (fixed weekly grid, labelled as such); schedules record the actual 授课教师; private chat delivery is scoped to the recipient; an in-progress quiz/poll now survives a student reload; group discussions can be started from the 小组 tab; failed loads in 学情分析 / PBL / 添加学生 now say so and offer <span class="ui">重试</span> instead of rendering as empty results.</li>
+    <li><b>Fixed in the v0.1 batch-2 update</b> — the Settings help links are live: <span class="ui">教师使用手册</span> opens the built-in manual copy (offline-capable), 功能演示视频 is a labelled COMING SOON placeholder, and the two outdated FAQ answers now match the current UI (Ch 11).</li>
+    <li><b>Elsewhere, not here</b> — student CSV import/export, teacher account management and school onboarding live in the Admin Console (<code>/admin.html</code>); analytics export and schedule printing are not yet available anywhere.</li>
+  </ul>
+  <p>Found something not covered here? Send it through Settings → <span class="ui">问题反馈</span> (§11.3).</p>
+</section>
+
+<!-- ================= CH 16 ================= -->
+<section id="ch16">
+  <h2><span class="no">CHAPTER 16</span>Glossary<span class="zh">界面用语中英对照</span></h2>
+  <table class="tbl">
+    <tr><th>On screen</th><th>English</th><th>See</th></tr>
+    <tr><td>资源库 · 备课 · 全屏试播</td><td>Course Library · lesson prep · full-screen test play</td><td>Ch 4</td></tr>
+    <tr><td>班级管理 · 花名册 · 课程绑定 · PIN 条</td><td>Class Management · roster · course binding · PIN strips</td><td>Ch 5</td></tr>
+    <tr><td>排课表 · 我的课 · 冲突</td><td>Timetable · my lessons · conflict</td><td>Ch 6</td></tr>
+    <tr><td>现在上课 · 一键进入课堂 · 进入课堂 · 去开课 · 去备课</td><td>Teach now · one-click enter · enter classroom · go start class · go prepare</td><td>Ch 7</td></tr>
+    <tr><td>课程流程 · 课堂码 · 候课 / 上课 / 课间 · 放映</td><td>Lesson flow · class code · waiting / lesson / break scenes · projection</td><td>§8.2–8.3</td></tr>
+    <tr><td>上一页 / 下一页 · 互动 / 讲义 / 视频 · 已交 N · 公布结果</td><td>Prev/next · interactive / slides / video materials · N submitted · reveal results</td><td>§8.4</td></tr>
+    <tr><td>点名 · 随堂测验 / 快速应答 · 出题上大屏 · 结束并公布结果</td><td>Roll call · quiz / poll · push question to big screen · end &amp; reveal</td><td>§8.7</td></tr>
+    <tr><td>下发任务 · 催交 · 收卷</td><td>Assign task · nudge · collect/close</td><td>§8.8</td></tr>
+    <tr><td>课堂消息 · 需要回应 · 求助 · 同意 / 婉拒</td><td>Class messages · needs response · help flag · accept / decline</td><td>§8.9</td></tr>
+    <tr><td>通讯录 · 小组 · 全体静音 · 全屏跟随</td><td>Roster · groups · mute all · follow-lock all</td><td>§8.10</td></tr>
+    <tr><td>标记板 · 答对 / 部分 / 答错 / 精彩 · 补记模式</td><td>Mark board · correct / partial / wrong / outstanding · make-up mode</td><td>§8.11</td></tr>
+    <tr><td>投屏 · 广播 · 上大屏 · 收回共享</td><td>Cast · broadcast · promote to big screen · recall share</td><td>§8.12</td></tr>
+    <tr><td>结束授课 · 确认结束</td><td>End class · confirm end</td><td>§8.14</td></tr>
+    <tr><td>学情分析 · 需要你关注 · 成绩分布 · 知识点掌握度 · 错因分布</td><td>Analytics · needs your attention · score distribution · knowledge mastery · error causes</td><td>Ch 9</td></tr>
+    <tr><td>设置 · 个人信息 · 账号与安全 · 问题反馈 · 退出登录</td><td>Settings · profile · account &amp; security · feedback · log out</td><td>Ch 11</td></tr>
+  </table>
+
+  <hr>
+  <p class="mut" style="font-size:13px">昕培探未 · Teacher App Operation Manual v1.6 · 2026-08-13 · Prepared for the 10-SEC delivery package. Written against teacher app v0.1.0 source + ADM-019 batch-1/2 fixes; where the app evolves, on-screen text takes precedence. v1.6: Settings help section documented (batch-2 BUG-307/308) — 教师使用手册 link live via built-in manual copy at /help/teacher-manual.html, 功能演示视频 labelled COMING SOON, FAQ copy synced to current UI. v1.5: load-failure states documented (batch-1 BUG-312) — Analytics, PBL class picker, Add-students. v1.4: 12-hour session expiry documented (batch-1-3 TTL hardening). v1.3: batch-1 behaviour sync — logout, schedule (two-step delete / fixed weekly grid / 授课教师), in-class reorder lock, group discussions, 记上一页, PBL gating, broadcast-aware share invites. v1.2: scene switch documented as driving student screens as well as the projector (per student-app baseline B-05). v1.1: aligned join-ritual (L1 = class code + group, per DEC-S-014) and student follow/browse behaviour with the student-app baseline. Feedback: Settings → 问题反馈.</p>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var map=links.map(function(a){var id=a.getAttribute('href').slice(1);return {a:a,el:document.getElementById(id)};}).filter(function(x){return x.el;});
+  function spy(){
+    var y=window.scrollY+90,cur=map[0];
+    for(var i=0;i<map.length;i++){if(map[i].el.offsetTop<=y)cur=map[i];}
+    links.forEach(function(a){a.classList.toggle('on',a===cur.a);});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+  var f=document.getElementById('tocFilter');
+  if(f){f.addEventListener('input',function(){
+    var q=f.value.trim().toLowerCase();
+    links.forEach(function(a){a.style.display=(!q||a.textContent.toLowerCase().indexOf(q)>-1)?'':'none';});
+    [].slice.call(document.querySelectorAll('nav.toc .grp')).forEach(function(g){g.style.display=q?'none':'';});
+  });}
+})();
+</script>
+</body>
+</html>

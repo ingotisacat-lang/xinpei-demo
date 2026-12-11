@@ -1,0 +1,144 @@
+{
+  "id": "3S-C2",
+  "title": "它也会犯错",
+  "pages": [
+    {
+      "id": "C2-P01",
+      "kind": "cover",
+      "title": "它也会犯错",
+      "kicker": "3S / 第 2 课时 · 分享课",
+      "activities": []
+    },
+    {
+      "id": "C2-P02",
+      "kind": "recap",
+      "title": "还记得吗？聪明机器干活三步走",
+      "kicker": "02 / 它也会犯错 · 环节 2-1 · 3 分钟",
+      "activities": []
+    },
+    {
+      "id": "C2-P03",
+      "kind": "share",
+      "title": "说一说：我的聪明机器案例",
+      "kicker": "02 / 它也会犯错 · 环节 2-2 · 10 分钟",
+      "activities": [
+        {
+          "id": "3S-C2-A2",
+          "title": "课堂展示观察单",
+          "type": "C",
+          "kind": "observation",
+          "roles": [
+            "teacher"
+          ],
+          "fields": {
+            "level": [
+              "需提示完成",
+              "能独立完成"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2-P04",
+      "kind": "causes",
+      "title": "看一看：机器也会犯错",
+      "kicker": "02 / 它也会犯错 · 环节 2-3 · 8 分钟",
+      "activities": [
+        {
+          "id": "3S-C2-A3",
+          "title": "两案例错因点选",
+          "type": "B",
+          "kind": "causes",
+          "cards": [
+            "卡桌腿",
+            "音箱"
+          ],
+          "options": [
+            "没看到",
+            "认错了",
+            "没想到"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2-P05",
+      "kind": "vote",
+      "title": "想一想：它为什么会犯错",
+      "kicker": "02 / 它也会犯错 · 环节 2-4 · 10 分钟",
+      "activities": [
+        {
+          "id": "3S-C2-A4",
+          "title": "班级妙招投票",
+          "type": "B",
+          "kind": "vote",
+          "options": [
+            "把桌椅摆整齐",
+            "收好地上的玩具和数据线",
+            "对它说慢一点、说清楚一点"
+          ]
+        },
+        {
+          "id": "3S-C2-A4-NOTE",
+          "title": "机器为什么犯错（教师语音笔记）",
+          "type": "C",
+          "kind": "voice",
+          "roles": [
+            "teacher"
+          ],
+          "requiredFiles": [
+            "voice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2-P06",
+      "kind": "album",
+      "title": "做一做：我们班的聪明机器图鉴",
+      "kicker": "02 / 它也会犯错 · 环节 2-5 · 6 分钟",
+      "activities": []
+    },
+    {
+      "id": "C2-P07",
+      "kind": "home-b",
+      "title": "回家小任务：聪明机器犯错啦",
+      "kicker": "02 / 它也会犯错 · 环节 2-6 · 3 分钟",
+      "activities": [
+        {
+          "id": "3S-TASK-B",
+          "title": "亲子找一找：聪明机器犯错啦",
+          "type": "C",
+          "kind": "home-b",
+          "roles": [
+            "parent"
+          ],
+          "optionalFiles": [
+            "photo",
+            "voice"
+          ],
+          "anyFiles": [
+            "photo",
+            "voice"
+          ],
+          "fields": {
+            "fail_step": [
+              "没看到",
+              "认错了",
+              "没想到"
+            ],
+            "retry_result": [
+              "行了",
+              "还是不行"
+            ]
+          },
+          "taskCardVersion": "3S-B-1.0.0",
+          "reviewRequired": true,
+          "once": true,
+          "startOffsetDays": 1
+        }
+      ]
+    }
+  ]
+}

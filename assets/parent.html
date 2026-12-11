@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>学习成果</title>
+<!--
+  [P1-升级 S-B M3] 家长证据页 — 纯静态、无外部资源、移动端优先。
+  数据源：GET /api/share/view/:token（token 取 ?t=）；附件内嵌走
+  /api/share/view/:token/uploads/:id（服务端校验附件归属该生）。
+  产品红线：只展示过程叙事（作业/作品/实验轨迹 + 老师反馈原文），无任何分数化指标。
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: #f4f6f9; color: #2b3440; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+  header { text-align: center; padding: 26px 0 18px; }
+  header h1 { font-size: 22px; font-weight: 700; color: #1c2733; }
+  header .sub { font-size: 13px; color: #7a8794; margin-top: 6px; }
+  .section-title { font-size: 15px; font-weight: 700; color: #1c2733; margin: 26px 0 10px;
+                   display: flex; align-items: center; gap: 8px; }
+  .section-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: #4a7dfc; }
+  .card { background: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+          box-shadow: 0 1px 3px rgba(20,30,50,.06); }
+  .card h3 { font-size: 15px; font-weight: 600; color: #1c2733; }
+  .meta { font-size: 12px; color: #8a95a1; margin-top: 3px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px;
+         background: #eef3ff; color: #3d6bf0; margin-right: 6px; vertical-align: 1px; }
+  .tag.green { background: #e8f7ee; color: #1e9e57; }
+  .tag.amber { background: #fff4e3; color: #c07c1a; }
+  .fb { background: #f7f9fc; border-left: 3px solid #4a7dfc; border-radius: 0 8px 8px 0;
+        padding: 8px 12px; margin-top: 10px; font-size: 13px; }
+  .fb .who { font-size: 11px; color: #8a95a1; margin-bottom: 2px; }
+  .ver { border-top: 1px dashed #e4e9ef; padding-top: 10px; margin-top: 10px; }
+  .ver:first-of-type { border-top: 0; margin-top: 8px; padding-top: 0; }
+  .ver .vhead { font-size: 12px; color: #7a8794; margin-bottom: 4px; }
+  .ver .content { font-size: 13px; color: #3c4650; white-space: pre-wrap; word-break: break-word; }
+  .ver img { max-width: 100%; border-radius: 8px; margin-top: 8px; display: block; }
+  .exp .q { font-size: 13px; margin-top: 8px; }
+  .exp .q b { color: #3d6bf0; }
+  .exp .r b { color: #1e9e57; }
+  .exp .f b { color: #c07c1a; }
+  .empty { text-align: center; color: #99a3ae; font-size: 13px; padding: 18px 0; }
+  footer { text-align: center; font-size: 12px; color: #99a3ae; margin-top: 34px; line-height: 1.9; }
+  #state { text-align: center; padding: 70px 20px; color: #7a8794; font-size: 15px; }
+  #state .big { font-size: 40px; margin-bottom: 14px; }
+  #main { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="state"><div class="big">⏳</div>正在打开学习成果…</div>
+  <div id="main">
+    <header>
+      <h1 id="stu-title"></h1>
+      <div class="sub" id="stu-sub"></div>
+    </header>
+    <div class="section-title">项目与作业</div>
+    <div id="sec-assignments"></div>
+    <div class="section-title">作品集</div>
+    <div id="sec-artifacts"></div>
+    <div class="section-title">AI 小实验</div>
+    <div id="sec-experiments"></div>
+    <footer id="foot"></footer>
+  </div>
+</div>
+<script src="/parent.js"></script>
+</body>
+</html>
