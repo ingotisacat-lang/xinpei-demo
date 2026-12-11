@@ -617,7 +617,7 @@ window.createDemoRuntime = function(seed, restored=null, persist=null) {
   for(const [C,key] of [[HTMLImageElement,'src'],[HTMLIFrameElement,'src'],[HTMLMediaElement,'src'],[HTMLSourceElement,'src'],[HTMLLinkElement,'href'],[HTMLVideoElement,'poster']]){const pd=Object.getOwnPropertyDescriptor(C.prototype,key);if(pd?.set)Object.defineProperty(C.prototype,key,{...pd,set(v){pd.set.call(this,resolve(v))}})}
   document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.download||!a.getAttribute('href')||/^(blob:|data:|mailto:)/.test(a.href))return;const u=new URL(a.getAttribute('href'),current);if(u.origin==='http://demo.local'){e.preventDefault();nav(u.href)}},true);
   window.__demoOpen=(url,target)=>{if(!url||url==='about:blank')return window.open(url,target);const u=new URL(url,current);if(u.origin!==current.origin)return window.open(url,target);const asset=host.demoAsset(u.pathname);if(asset)return window.open(asset,target);if(u.pathname==='/stage')return host.openDemoStage(u.pathname+u.search,target);nav(url);return window};
-  Object.defineProperty(window,'EXCALIDRAW_ASSET_PATH',{get(){return 'http://demo.local/excalidraw/'},set(){},configurable:true});
+  Object.defineProperty(window,'EXCALIDRAW_ASSET_PATH',{get(){return new URL('assets/excalidraw/',host.location.href).href},set(){},configurable:true});
   // Disable registration only; a standalone file has no service worker scope.
   if('serviceWorker' in navigator){try{let proto=navigator;while(proto&&!Object.hasOwn(proto,'serviceWorker'))proto=Object.getPrototypeOf(proto);if(proto)delete proto.serviceWorker}catch{}}
   // The native preview overlay still fills this virtual screen when file:// disallows browser fullscreen.
